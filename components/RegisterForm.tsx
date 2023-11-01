@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 
 const RegisterForm = () => {
-  const [formValues, setFormValues] = useState({ email: "", password: "" });
+  console.log("process.env: ", process.env.length);
 
-  function handleChange(e) {
+  const [formValues, setFormValues] = useState({ email: "", password: "" });
+  const [message, setMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     e.preventDefault();
 
     const name = e.target.name;
@@ -15,12 +18,19 @@ const RegisterForm = () => {
       ...previousValues,
       [name]: value,
     }));
-  }
+  };
 
-  const handleRegisterUser = () => {
+  const handleRegisterUser = async () => {
     const newUser = formValues;
 
-    // database code here
+    if (newUser.email !== "" && newUser.email !== "") {
+      setFormValues(() => ({
+        email: "",
+        password: "",
+      }));
+    } else {
+      setMessage("Please fill in all fields!");
+    }
   };
 
   return (
@@ -48,7 +58,9 @@ const RegisterForm = () => {
           />
         </div>
       </form>
-      <button onClick={handleRegisterUser}>Registerg</button>
+      <button onClick={handleRegisterUser}>Register</button>
+
+      <div>{message ? message : null}</div>
     </div>
   );
 };
