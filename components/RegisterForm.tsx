@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+import RegisterUser from "./registerUser";
+
 const RegisterForm = () => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
@@ -18,7 +20,9 @@ const RegisterForm = () => {
     }));
   };
 
-  const handleRegisterUser = async () => {
+  const handleRegisterUser = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+
     const newUser = formValues;
 
     if (newUser.email !== "" && newUser.email !== "") {
@@ -26,6 +30,10 @@ const RegisterForm = () => {
         email: "",
         password: "",
       }));
+
+      const res = await RegisterUser(newUser);
+
+      setMessage(res.message);
     } else {
       setMessage("Please fill in all fields!");
     }
