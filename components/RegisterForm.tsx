@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-import RegisterUser from "./registerUser";
+import RegisterUser from "../api/registerUser";
 
 const RegisterForm = () => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
