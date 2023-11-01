@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+import LoginUser from "./loginUser";
+
 const LoginForm = () => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
@@ -19,13 +21,17 @@ const LoginForm = () => {
   const handleLoginUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const newUser = formValues;
+    const user = formValues;
 
-    if (newUser.email !== "" && newUser.email !== "") {
+    if (user.email !== "" && user.email !== "") {
       setFormValues(() => ({
         email: "",
         password: "",
       }));
+
+      const res = await LoginUser(user);
+
+      setMessage(res.message);
     } else {
       setMessage("Please fill in all fields!");
     }
