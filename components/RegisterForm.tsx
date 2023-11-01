@@ -9,8 +9,6 @@ const RegisterForm = () => {
   const [message, setMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    e.preventDefault();
-
     const name = e.target.name;
     const value = e.target.value;
 
@@ -20,7 +18,7 @@ const RegisterForm = () => {
     }));
   };
 
-  const handleRegisterUser = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleRegisterUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
     const newUser = formValues;
@@ -64,7 +62,7 @@ const RegisterForm = () => {
           />
         </div>
       </form>
-      <button onClick={handleRegisterUser}>Register</button>
+      <button onClick={(e) => handleRegisterUser(e)}>Register</button>
 
       <div>{message ? message : null}</div>
     </div>
