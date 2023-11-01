@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 
 const RegisterForm = () => {
-  console.log("process.env: ", process.env.length);
-
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
