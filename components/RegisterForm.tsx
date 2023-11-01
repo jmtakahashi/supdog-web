@@ -2,15 +2,13 @@
 
 import React, { useState } from "react";
 
-const RegisterForm = () => {
-  console.log("process.env: ", process.env.length);
+import RegisterUser from "./registerUser";
 
+const RegisterForm = () => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    e.preventDefault();
-
     const name = e.target.name;
     const value = e.target.value;
 
@@ -20,7 +18,9 @@ const RegisterForm = () => {
     }));
   };
 
-  const handleRegisterUser = async () => {
+  const handleRegisterUser = async (e: any): Promise<void> => {
+    e.preventDefault();
+
     const newUser = formValues;
 
     if (newUser.email !== "" && newUser.email !== "") {
@@ -28,6 +28,10 @@ const RegisterForm = () => {
         email: "",
         password: "",
       }));
+
+      const res = await RegisterUser(newUser);
+
+      setMessage(res.message);
     } else {
       setMessage("Please fill in all fields!");
     }
@@ -58,7 +62,7 @@ const RegisterForm = () => {
           />
         </div>
       </form>
-      <button onClick={handleRegisterUser}>Register</button>
+      <button onClick={(e) => handleRegisterUser(e)}>Register</button>
 
       <div>{message ? message : null}</div>
     </div>
