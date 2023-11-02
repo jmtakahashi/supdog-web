@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-import LoginUser from "./loginUser";
+import LoginUser from "../api/loginUser";
 
 const LoginForm = () => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
@@ -43,7 +43,7 @@ const LoginForm = () => {
         <div>
           <label>Email</label>
           <input
-            type="text"
+            type="email"
             name="email"
             id="email"
             value={formValues.email}
