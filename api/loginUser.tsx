@@ -15,6 +15,9 @@ const LoginUser = async (userData: object) => {
   if (error) {
     return error;
   }
+
+  localStorage.setItem("token", JSON.stringify(data.session.access_token));
+
   return { data, message: "Successfully logged in!" };
 };
 

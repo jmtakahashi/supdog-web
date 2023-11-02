@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+import Link from "next/link";
+
 import LoginUser from "../api/loginUser";
 
 const LoginForm = () => {
@@ -63,6 +65,10 @@ const LoginForm = () => {
         </div>
       </form>
       <button onClick={(e) => handleLoginUser(e)}>Login</button>
+
+      <div>
+        Don't have account? Register <Link href="#">here!</Link>
+      </div>
 
       <div>{message ? message : null}</div>
     </div>
