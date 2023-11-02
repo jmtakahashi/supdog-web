@@ -9,11 +9,11 @@ if (supabaseUrl && supabaseKey) {
   supabase = createClient(supabaseUrl, supabaseKey);
 }
 
-const LogPoop = async (pupId: string, timestamp: string) => {
+const LogPoop = async (dogId: string, timestamp: string) => {
   // add poop
   const { data, error } = await supabase
     .from("poops")
-    .insert([{ pup_id: pupId, timestamp }])
+    .insert([{ dog_id: dogId, timestamp }])
     .select();
 
   if (error) {
