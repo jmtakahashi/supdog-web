@@ -5,7 +5,11 @@ import React, { useState } from "react";
 import RegisterUser from "../api/registerUser";
 
 const RegisterForm = () => {
-  const [formValues, setFormValues] = useState({ email: "", password: "" });
+  const [formValues, setFormValues] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
   const [message, setMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -23,8 +27,13 @@ const RegisterForm = () => {
 
     const newUser = formValues;
 
-    if (newUser.email !== "" && newUser.email !== "") {
+    if (
+      newUser.username !== "" &&
+      newUser.email !== "" &&
+      newUser.email !== ""
+    ) {
       setFormValues(() => ({
+        username: "",
         email: "",
         password: "",
       }));
@@ -40,6 +49,16 @@ const RegisterForm = () => {
   return (
     <div>
       <form>
+        <div>
+          <label>Username</label>
+          <input
+            type="username"
+            name="username"
+            id="username"
+            value={formValues.username}
+            onChange={(e) => handleChange(e)}
+          />
+        </div>
         <div>
           <label>Email</label>
           <input
