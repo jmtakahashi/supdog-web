@@ -53,7 +53,7 @@ const RegisterForm = () => {
         console.log("res from successful registerForm: ", res);
         localStorage.setItem(
           "token",
-          res?.response?.data?.session?.access_token || ""
+          JSON.stringify(res?.response?.data?.session?.access_token || "")
         );
         router.push("/");
       }
