@@ -3,8 +3,11 @@
 import React, { useState } from "react";
 
 import RegisterUser from "../api/registerUser";
+import { useRouter } from "next/navigation";
 
 const RegisterForm = () => {
+  const router = useRouter();
+
   const [formValues, setFormValues] = useState({
     username: "",
     email: "",
@@ -25,6 +28,8 @@ const RegisterForm = () => {
   const handleRegisterUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
+    console.log("register button clicked");
+
     const newUser = formValues;
 
     if (
@@ -40,7 +45,18 @@ const RegisterForm = () => {
 
       const res = await RegisterUser(newUser);
 
-      setMessage(res.message);
+      // res will be an object with 'error' or 'response + data'
+
+      if (res.error) {
+        setMessage(res.error.message);
+      } else {
+        console.log("res from successful registerForm: ", res);
+        localStorage.setItem(
+          "token",
+          res?.response?.data?.session?.access_token || ""
+        );
+        router.push("/");
+      }
     } else {
       setMessage("Please fill in all fields!");
     }

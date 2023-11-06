@@ -5,12 +5,35 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_KEY || "";
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-const RegisterUser = async (newUserData: object) => {
-  let { data, error } = await supabase.auth.signUp(newUserData);
-  if (error) {
-    return error;
+type NewUserData = {
+  username: string;
+  password: string;
+  email: string;
+};
+
+const RegisterUser = async (newUserData: NewUserData) => {
+  let response = await supabase.auth.signUp({
+    email: newUserData.email,
+    password: newUserData.password,
+  });
+
+  if (response.data.user) {
+    let userId: string = response.data.user.id;
+    let username: string = newUserData.username;
+
+    const { data, error } = await supabase
+      .from("users")
+      .insert([{ id: userId, username: username }])
+      .select();
+
+    if (data) {
+      return { response, data };
+    } else {
+      return { error };
+    }
+  } else {
+    return { error: response.error };
   }
-  return { data, message: "User created!" };
 };
 
 export default RegisterUser;
