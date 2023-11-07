@@ -50,7 +50,6 @@ const RegisterForm = () => {
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        console.log("res from successful registerForm: ", res);
         localStorage.setItem(
           "token",
           JSON.stringify(res?.response?.data?.session?.access_token || "")
