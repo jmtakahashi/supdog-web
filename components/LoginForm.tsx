@@ -86,7 +86,7 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
       <button onClick={(e) => handleLoginUser(e)}>Login</button>
 
       <div>
-        Don&apos;t have account? Register <Link href="#">here!</Link>
+        Don&apos;t have account? Register <Link href="/register">here!</Link>
       </div>
 
       <div>{message ? message : null}</div>
