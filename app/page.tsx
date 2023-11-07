@@ -1,11 +1,39 @@
-import Image from 'next/image'
-import Logs from '../components/Logs'
+"use client";
+
+import { useState, useEffect } from "react";
+
+import LoginForm from "@/components/LoginForm";
 
 export default function Home() {
+  const [token, setToken] = useState("");
+  const [username, setUsername] = useState("");
+
+  useEffect(() => {
+    let token: string | null = localStorage.getItem("token");
+
+    if (token) {
+      const parsedToken: string = JSON.parse(token);
+      setToken(parsedToken);
+    }
+  }, []);
+
+  const handleLogout = (e: any): void => {
+    e.preventDefault();
+    localStorage.removeItem("token");
+    setToken("");
+    setUsername("");
+  };
+
   return (
-   <>
-     sup
-     <Logs />
-   </>
-  )
+    <>
+      {token ? (
+        <>
+          <h1>Hello {username}</h1>
+          <button onClick={(e) => handleLogout(e)}>Logout</button>
+        </>
+      ) : (
+        <LoginForm setToken={setToken} setUsername={setUsername} />
+      )}
+    </>
+  );
 }

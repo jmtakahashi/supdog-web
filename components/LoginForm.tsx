@@ -2,9 +2,16 @@
 
 import React, { useState } from "react";
 
+import Link from "next/link";
+
 import LoginUser from "../api/loginUser";
 
-const LoginForm = () => {
+interface LoginProps {
+  setToken?: any;
+  setUsername?: any;
+}
+
+const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
@@ -31,7 +38,21 @@ const LoginForm = () => {
 
       const res = await LoginUser(user);
 
-      setMessage(res.message);
+      // res will be an object with 'error' or 'response + users'
+
+      if (res.error) {
+        setMessage(res.error.message);
+      } else {
+        const token: string = res?.response?.data?.session?.access_token || "";
+
+        const users: any[] = res?.users || [];
+        const username: string = users[0].username || "";
+
+        localStorage.setItem("token", JSON.stringify(token));
+
+        setToken(token);
+        setUsername(username);
+      }
     } else {
       setMessage("Please fill in all fields!");
     }
@@ -63,6 +84,10 @@ const LoginForm = () => {
         </div>
       </form>
       <button onClick={(e) => handleLoginUser(e)}>Login</button>
+
+      <div>
+        Don&apos;t have account? Register <Link href="#">here!</Link>
+      </div>
 
       <div>{message ? message : null}</div>
     </div>
