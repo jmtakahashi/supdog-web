@@ -4,18 +4,13 @@ import React, { useState } from "react";
 
 import AddDog from "../api/addDog";
 
-interface AddDogFormProps {
-  userId: string;
-}
-
 type NewDog = {
-  ownerId: string;
   name: string;
   breed: string;
   age: string;
 };
 
-const AddDogForm: React.FC<AddDogFormProps> = ({ userId }) => {
+const AddDogForm = () => {
   const [formValues, setFormValues] = useState({
     name: "",
     breed: "",
@@ -36,7 +31,7 @@ const AddDogForm: React.FC<AddDogFormProps> = ({ userId }) => {
   const handleAddDog = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const newDog: NewDog = { ownerId: userId, ...formValues };
+    const newDog: NewDog = { ...formValues };
 
     if (newDog.name !== "") {
       setFormValues(() => ({
