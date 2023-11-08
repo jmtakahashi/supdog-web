@@ -9,9 +9,14 @@ import LoginUser from "../api/loginUser";
 interface LoginProps {
   setToken?: any;
   setUsername?: any;
+  setUserId?: any;
 }
 
-const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
+const LoginForm: React.FC<LoginProps> = ({
+  setToken,
+  setUsername,
+  setUserId,
+}) => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
@@ -44,6 +49,7 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
         setMessage(res.error.message);
       } else {
         const token: string = res?.response?.data?.session?.access_token || "";
+        const userId: string = res?.response?.data?.user?.id || "";
 
         const users: any[] = res?.users || [];
         const username: string = users[0].username || "";
@@ -52,6 +58,7 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
 
         setToken(token);
         setUsername(username);
+        setUserId(userId);
       }
     } else {
       setMessage("Please fill in all fields!");
