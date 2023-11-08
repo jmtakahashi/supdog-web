@@ -55,10 +55,10 @@ const LoginForm: React.FC<LoginProps> = ({
         const username: string = users[0].username || "";
 
         localStorage.setItem("token", JSON.stringify(token));
+        localStorage.setItem("username", JSON.stringify(username));
 
         setToken(token);
         setUsername(username);
-        setUserId(userId);
       }
     } else {
       setMessage("Please fill in all fields!");
