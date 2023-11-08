@@ -13,6 +13,8 @@ type DogData = {
 };
 
 const AddDog = async (dogData: DogData) => {
+  console.log(dogData);
+
   const { data, error } = await supabase
     .from("dogs")
     .insert([
@@ -25,14 +27,11 @@ const AddDog = async (dogData: DogData) => {
     ])
     .select();
 
-  console.log("data: ", data);
-  console.log("error: ", error);
+  if (error) {
+    return { error };
+  }
 
-  // if (data) {
-  //   return { data };
-  // } else {
-  //   return { error };
-  // }
+  return { data };
 };
 
 export default AddDog;

@@ -49,10 +49,11 @@ const AddDogForm: React.FC<AddDogFormProps> = ({ userId }) => {
 
       // res will be an object with 'error' or 'response + data'
 
-      // if (res.error) {
-      //   setMessage(res.error.message);
-      // } else {
-      // }
+      if (res.error) {
+        setMessage(res.error.message);
+      } else {
+        setMessage(`Successfully added ${res.data[0].name}`);
+      }
     } else {
       setMessage("Please fill in dog's name!");
     }
