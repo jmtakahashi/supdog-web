@@ -7,14 +7,14 @@ import AddDog from "../api/addDog";
 type NewDog = {
   name: string;
   breed: string;
-  age: string;
+  birthday: string;
 };
 
 const AddDogForm = () => {
   const [formValues, setFormValues] = useState({
     name: "",
     breed: "",
-    age: "",
+    birthday: "",
   });
   const [message, setMessage] = useState("");
 
@@ -31,13 +31,13 @@ const AddDogForm = () => {
   const handleAddDog = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const newDog: NewDog = { ...formValues };
+    if (formValues.name !== "") {
+      const newDog: NewDog = { ...formValues };
 
-    if (newDog.name !== "") {
       setFormValues(() => ({
         name: "",
         breed: "",
-        age: "",
+        birthday: "",
       }));
 
       const res = await AddDog(newDog);
@@ -79,13 +79,13 @@ const AddDogForm = () => {
           />
         </div>
         <div>
-          <label>Age</label>
+          <label>Birthday</label>
           <input
-            type="number"
-            name="age"
-            id="age"
+            type="date"
+            name="birthday"
+            id="birthday"
             autoComplete="false"
-            value={formValues.age}
+            value={formValues.birthday}
             onChange={(e) => handleChange(e)}
           />
         </div>

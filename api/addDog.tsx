@@ -8,19 +8,17 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 type DogData = {
   name: string;
   breed: string;
-  age: string;
+  birthday: string;
 };
 
 const AddDog = async (dogData: DogData) => {
-  console.log(dogData);
-
   const { data, error } = await supabase
     .from("dogs")
     .insert([
       {
         name: dogData.name,
         breed: dogData.breed,
-        age: dogData.age,
+        birthday: dogData.birthday,
       },
     ])
     .select();
