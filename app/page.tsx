@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 import LoginForm from "@/components/LoginForm";
 
-import AddDogForm from "@/components/AddDogForm";
+import LogoutUser from "@/api/logoutUser";
 
 export default function Home() {
   const [token, setToken] = useState("");
@@ -20,11 +20,17 @@ export default function Home() {
     }
   }, []);
 
-  const handleLogout = (e: any): void => {
+  const handleLogout = async (e: any) => {
     e.preventDefault();
-    localStorage.removeItem("token");
-    setToken("");
-    setUsername("");
+
+    const res = await LogoutUser();
+
+    if (res.loggedOut) {
+      localStorage.removeItem("token");
+
+      setToken("");
+      setUsername("");
+    }
   };
 
   return (
@@ -33,7 +39,6 @@ export default function Home() {
         <>
           <h1>Hello {username}</h1>
           <button onClick={(e) => handleLogout(e)}>Logout</button>
-          <AddDogForm userId={userId} />
         </>
       ) : (
         <LoginForm
