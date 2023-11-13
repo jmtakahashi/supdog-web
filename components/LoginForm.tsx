@@ -60,31 +60,38 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
   };
 
   return (
-    <div>
-      <form>
+    <div className="min-h-screen flex items-center justify-center flex-col">
+      <form className="w-full max-w-md p-6">
         <div>
-          <label>Email</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
           <input
             type="email"
             name="email"
             id="email"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.email}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label>Password</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
           <input
             type="password"
             name="password"
             id="password"
             autoComplete="false"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.password}
             onChange={(e) => handleChange(e)}
           />
         </div>
       </form>
-      <button onClick={(e) => handleLoginUser(e)}>Login</button>
+      <button
+        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        onClick={(e) => handleLoginUser(e)}
+      >
+        Login
+      </button>
 
       <div>
         Don&apos;t have account? Register <Link href="/register">here!</Link>
