@@ -3,9 +3,16 @@
 import React, { useState } from "react";
 
 import RegisterUser from "../api/registerUser";
+import { useRouter } from "next/navigation";
 
 const RegisterForm = () => {
-  const [formValues, setFormValues] = useState({ email: "", password: "" });
+  const router = useRouter();
+
+  const [formValues, setFormValues] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
   const [message, setMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -21,17 +28,34 @@ const RegisterForm = () => {
   const handleRegisterUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
+    console.log("register button clicked");
+
     const newUser = formValues;
 
-    if (newUser.email !== "" && newUser.email !== "") {
+    if (
+      newUser.username !== "" &&
+      newUser.email !== "" &&
+      newUser.email !== ""
+    ) {
       setFormValues(() => ({
+        username: "",
         email: "",
         password: "",
       }));
 
       const res = await RegisterUser(newUser);
 
-      setMessage(res.message);
+      // res will be an object with 'error' or 'response + data'
+
+      if (res.error) {
+        setMessage(res.error.message);
+      } else {
+        localStorage.setItem(
+          "token",
+          JSON.stringify(res?.response?.data?.session?.access_token || "")
+        );
+        router.push("/");
+      }
     } else {
       setMessage("Please fill in all fields!");
     }
@@ -40,6 +64,16 @@ const RegisterForm = () => {
   return (
     <div>
       <form>
+        <div>
+          <label>Username</label>
+          <input
+            type="username"
+            name="username"
+            id="username"
+            value={formValues.username}
+            onChange={(e) => handleChange(e)}
+          />
+        </div>
         <div>
           <label>Email</label>
           <input
