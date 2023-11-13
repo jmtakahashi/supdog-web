@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 
 import LoginForm from "@/components/LoginForm";
 
+import AddDogForm from "@/components/AddDogForm";
+
 export default function Home() {
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("");
@@ -30,6 +32,7 @@ export default function Home() {
         <>
           <h1>Hello {username}</h1>
           <button onClick={(e) => handleLogout(e)}>Logout</button>
+          <AddDogForm />
         </>
       ) : (
         <LoginForm setToken={setToken} setUsername={setUsername} />
