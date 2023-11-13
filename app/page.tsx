@@ -9,7 +9,6 @@ import LogoutUser from "@/api/logoutUser";
 export default function Home() {
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("");
-  const [userId, setUserId] = useState("");
 
   useEffect(() => {
     let token: string | null = localStorage.getItem("token");
@@ -41,11 +40,7 @@ export default function Home() {
           <button onClick={(e) => handleLogout(e)}>Logout</button>
         </>
       ) : (
-        <LoginForm
-          setToken={setToken}
-          setUsername={setUsername}
-          setUserId={setUserId}
-        />
+        <LoginForm setToken={setToken} setUsername={setUsername} />
       )}
     </>
   );
