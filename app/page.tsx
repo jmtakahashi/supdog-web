@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 
 import LoginForm from "@/components/LoginForm";
 
+import LogoutUser from "@/api/logoutUser";
+
 export default function Home() {
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("");
@@ -17,11 +19,17 @@ export default function Home() {
     }
   }, []);
 
-  const handleLogout = (e: any): void => {
+  const handleLogout = async (e: any) => {
     e.preventDefault();
-    localStorage.removeItem("token");
-    setToken("");
-    setUsername("");
+
+    const res = await LogoutUser();
+
+    if (res.loggedOut) {
+      localStorage.removeItem("token");
+
+      setToken("");
+      setUsername("");
+    }
   };
 
   return (
