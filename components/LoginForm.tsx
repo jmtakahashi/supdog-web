@@ -93,8 +93,8 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
         Login
       </button>
 
-      <div>
-        Don&apos;t have account? Register <Link href="/register">here!</Link>
+      <div className="m-3">
+        Don&apos;t have account? <Link href="/register" className="text-blue-500 font-semibold">Register here!</Link>
       </div>
 
       <div>{message ? message : null}</div>
