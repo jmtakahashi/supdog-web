@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 
 import LoginForm from "@/components/LoginForm";
 
+import Logs from "@/components/Logs";
+
 import LogoutUser from "@/api/logoutUser";
 
 export default function Home() {
@@ -38,6 +40,8 @@ export default function Home() {
         <>
           <h1>Hello {username}</h1>
           <button onClick={(e) => handleLogout(e)}>Logout</button>
+
+          <Logs dogId="8" />
         </>
       ) : (
         <LoginForm setToken={setToken} setUsername={setUsername} />

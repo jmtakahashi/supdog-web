@@ -1,19 +1,37 @@
-'use client'
+"use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
-const Logs = () => {
+import LogPoop from "@/api/logPoop";
+
+interface LogsProps {
+  dogId: string;
+}
+
+const Logs: React.FC<LogsProps> = ({ dogId }) => {
   const [logs, setLogs] = useState<string[]>([]);
   const [latestLog, setLatestLog] = useState<string | null>(null);
   const [latestIndex, setLatestIndex] = useState<number>(-1);
 
-  const handleAddItem = () => {
+  const [message, setMessage] = useState<string | null>(null);
+
+  const handleAddItem = async () => {
     const timestamp = new Date().toLocaleString();
     const newLog = `${timestamp} 💩`;
 
     setLatestLog(newLog);
     setLogs([newLog, ...logs]);
     setLatestIndex(0);
+
+    const res = LogPoop(dogId, timestamp);
+
+    if (res.error) {
+      setMessage(
+        "There was an error logging your dog's poop.  Please try again!"
+      );
+    } else {
+      setLatestLog("added to db");
+    }
   };
 
   useEffect(() => {
@@ -26,25 +44,23 @@ const Logs = () => {
   }, [latestLog]);
 
   const highlightStyle = {
-    backgroundColor: 'yellow',
-    transition: 'border 0.5s ease',
+    backgroundColor: "yellow",
+    transition: "border 0.5s ease",
   };
 
   const animationStyle = {
-    color: 'blue',
-    fontWeight: 'bold',
-    marginTop: '10px',
+    color: "blue",
+    fontWeight: "bold",
+    marginTop: "10px",
   };
 
   return (
     <div>
       <button onClick={handleAddItem}>add log</button>
+      {message && <div>message</div>}
       <ul>
         {logs.map((log, index) => (
-          <li
-           key={index}
-           style={index === latestIndex ? highlightStyle : {}}
-          >
+          <li key={index} style={index === latestIndex ? highlightStyle : {}}>
             {log}
           </li>
         ))}

@@ -13,9 +13,9 @@ const LogPoop = async (dogId: string, timestamp: string) => {
     .select();
 
   if (error) {
-    return error;
+    return { error: error };
   }
-  return data;
+  return { data: data };
 };
 
 export default LogPoop;
