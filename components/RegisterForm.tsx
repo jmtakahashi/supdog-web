@@ -64,6 +64,7 @@ const RegisterForm = () => {
   return (
     <div className="min-h-screen flex items-center justify-center flex-col">
       <form className="w-full max-w-md p-6">
+        <h1 className="text-2xl text-center p-8">Register</h1>
         <div>
           <label className="block text-gray-700 text-sm font-bold mb-2">Username</label>
           <input
