@@ -23,7 +23,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
     setLogs([newLog, ...logs]);
     setLatestIndex(0);
 
-    const res = LogPoop(dogId, timestamp);
+    const res = await LogPoop(dogId, timestamp);
 
     if (res.error) {
       setMessage(
