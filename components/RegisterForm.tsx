@@ -62,41 +62,50 @@ const RegisterForm = () => {
   };
 
   return (
-    <div>
-      <form>
+    <div className="min-h-screen flex items-center justify-center flex-col">
+      <form className="w-full max-w-md p-6">
+        <h1 className="text-2xl text-center p-8">Register</h1>
         <div>
-          <label>Username</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">Username</label>
           <input
             type="username"
             name="username"
             id="username"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.username}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label>Email</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
           <input
             type="email"
             name="email"
             id="email"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.email}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label>Password</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
           <input
             type="password"
             name="password"
             id="password"
             autoComplete="false"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.password}
             onChange={(e) => handleChange(e)}
           />
         </div>
       </form>
-      <button onClick={(e) => handleRegisterUser(e)}>Register</button>
+      <button
+        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        onClick={(e) => handleRegisterUser(e)}
+      >
+        Register
+      </button>
 
       <div>{message ? message : null}</div>
     </div>
