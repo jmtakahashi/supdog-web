@@ -31,7 +31,7 @@ const Dogs: React.FC<DogsProps> = () => {
       try {
         const res = await GetDogs();
         setDogs(res.data || []); // Use an empty array if res.data is undefined
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error fetching dogs:", error.message);
       }
     };
