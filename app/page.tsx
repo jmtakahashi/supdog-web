@@ -14,10 +14,15 @@ export default function Home() {
 
   useEffect(() => {
     let token: string | null = localStorage.getItem("token");
+    let username: string | null = localStorage.getItem("username");
 
     if (token) {
       const parsedToken: string = JSON.parse(token);
       setToken(parsedToken);
+    }
+    if (username) {
+      const parsedUsername: string = JSON.parse(username);
+      setUsername(parsedUsername);
     }
   }, []);
 
