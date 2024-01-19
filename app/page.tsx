@@ -7,6 +7,7 @@ import LoginForm from "@/components/LoginForm";
 import Logs from "@/components/Logs";
 
 import LogoutUser from "@/api/logoutUser";
+import Link from "next/link";
 
 export default function Home() {
   const [token, setToken] = useState("");
@@ -44,6 +45,11 @@ export default function Home() {
       {token ? (
         <>
           <h1>Hello {username}</h1>
+
+          <p>
+            <Link href="/addDog">Add a Dog</Link>
+          </p>
+
           <button onClick={(e) => handleLogout(e)}>Logout</button>
 
           <Logs dogId="8" />
