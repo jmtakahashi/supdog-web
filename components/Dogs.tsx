@@ -1,0 +1,72 @@
+"use client";
+
+// Import necessary dependencies
+import React, { useState, useEffect, ChangeEvent } from "react";
+import LogPoop from "@/api/logPoop";
+import Link from "next/link";
+
+import GetDogs, { Dog } from "../api/getDogs";
+
+// Define the DogsProps interface
+interface DogsProps {}
+
+// Define the Dogs component
+const Dogs: React.FC<DogsProps> = () => {
+  const [dogs, setDogs] = useState<Dog[]>([]); // Provide an initial value of an empty array
+  const [selectedDog, setSelectedDog] = useState<string | null>(null);
+
+  const [formData, setFormData] = useState({
+    dog: "",
+  });
+
+  // Function to handle dog selection
+  const handleSelectDog = (e: ChangeEvent<HTMLInputElement>): void => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  };
+
+  // Fetch dogs data on component mount
+  useEffect(() => {
+    const getDogsData = async () => {
+      try {
+        const res = await GetDogs();
+        setDogs(res.data || []); // Use an empty array if res.data is undefined
+      } catch (error) {
+        console.error("Error fetching dogs:", error.message);
+      }
+    };
+
+    getDogsData();
+  }, []);
+
+  return (
+    <div className="container mx-auto p-8">
+      <h1 className="text-3xl font-bold mb-6">Who&apos;s pooping?</h1>
+
+      <fieldset className="mb-6">
+        {dogs.map((dog) => (
+          <div key={dog.id} className="flex items-center mb-2">
+            <label htmlFor={dog.id} className="text-lg cursor-pointer">
+              <input
+                type="radio"
+                id={dog.id}
+                name="dog"
+                value={dog.id}
+                onChange={handleSelectDog}
+                className="mr-2"
+              />
+
+              <span>{dog.name}</span>
+            </label>
+          </div>
+        ))}
+      </fieldset>
+
+      <p className="text-blue-500">
+        <Link href="/addDog">Add a Dog</Link>
+      </p>
+    </div>
+  );
+};
+
+export default Dogs;
