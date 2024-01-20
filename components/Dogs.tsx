@@ -7,23 +7,40 @@ import Link from "next/link";
 
 import GetDogs, { Dog } from "../api/getDogs";
 
+import { Dispatch, SetStateAction } from "react";
+
 // Define the DogsProps interface
-interface DogsProps {}
+interface DogsProps {
+  setSelectedDog: Dispatch<SetStateAction<Dog | null>>;
+}
 
 // Define the Dogs component
-const Dogs: React.FC<DogsProps> = () => {
-  const [dogs, setDogs] = useState<Dog[]>([]); // Provide an initial value of an empty array
-  const [selectedDog, setSelectedDog] = useState<string | null>(null);
+const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
+  const [dogs, setDogs] = useState<Dog[]>([]);
 
   const [formData, setFormData] = useState({
     dog: "",
   });
 
   // Function to handle dog selection
-  const handleSelectDog = (e: ChangeEvent<HTMLInputElement>): void => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  const handleSelectDog = async (e: ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    setFormData((prevData) => ({ ...prevData, dog: value }));
   };
+
+  // when form data updates, get the selected dog
+  useEffect(() => {
+    let selectedDogId: string = formData.dog;
+
+    // get the dog whose id was selected
+    let selectedDog: Dog | undefined = dogs.find(
+      (dog) => dog.id == selectedDogId
+    );
+
+    if (selectedDog) {
+      setSelectedDog(selectedDog);
+    }
+  }, [formData, dogs, setSelectedDog]);
 
   // Fetch dogs data on component mount
   useEffect(() => {

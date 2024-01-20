@@ -8,10 +8,13 @@ import Logs from "@/components/Logs";
 
 import LogoutUser from "@/api/logoutUser";
 import Dogs from "@/components/Dogs";
+import { Dog } from "@/api/getDogs";
 
 export default function Home() {
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("");
+  //{ dogId: string }
+  const [selectedDog, setSelectedDog] = useState<Dog | null>(null);
 
   useEffect(() => {
     let token: string | null = localStorage.getItem("token");
@@ -48,9 +51,16 @@ export default function Home() {
 
           <button onClick={(e) => handleLogout(e)}>Logout</button>
 
-          <Dogs />
+          <Dogs setSelectedDog={setSelectedDog} />
 
-          <Logs dogId="8" />
+          {selectedDog ? (
+            <>
+              {selectedDog.name}
+              <Logs dogId={selectedDog.id} />
+            </>
+          ) : (
+            "no dog selected"
+          )}
         </>
       ) : (
         <LoginForm setToken={setToken} setUsername={setUsername} />
