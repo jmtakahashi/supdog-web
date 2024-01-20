@@ -53,9 +53,14 @@ export default function Home() {
 
           <Dogs setSelectedDog={setSelectedDog} />
 
-          {selectedDog ? selectedDog.name : "no dog selected"}
-
-          <Logs dogId="8" />
+          {selectedDog ? (
+            <>
+              {selectedDog.name}
+              <Logs dogId={selectedDog.id} />
+            </>
+          ) : (
+            "no dog selected"
+          )}
         </>
       ) : (
         <LoginForm setToken={setToken} setUsername={setUsername} />
