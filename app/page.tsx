@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useContext } from "react";
 
 import LoginForm from "@/components/LoginForm";
 
@@ -10,25 +10,16 @@ import LogoutUser from "@/api/logoutUser";
 import Dogs from "@/components/Dogs";
 import { Dog } from "@/api/getDogs";
 
+// context
+import { AuthContext } from "./auth-provider";
+
 export default function Home() {
-  const [token, setToken] = useState("");
-  const [username, setUsername] = useState("");
+  // context provider
+  const [context, setContext] = useContext(AuthContext);
+  const { token, username } = context;
+
   //{ dogId: string }
   const [selectedDog, setSelectedDog] = useState<Dog | null>(null);
-
-  useEffect(() => {
-    let token: string | null = localStorage.getItem("token");
-    let username: string | null = localStorage.getItem("username");
-
-    if (token) {
-      const parsedToken: string = JSON.parse(token);
-      setToken(parsedToken);
-    }
-    if (username) {
-      const parsedUsername: string = JSON.parse(username);
-      setUsername(parsedUsername);
-    }
-  }, []);
 
   const handleLogout = async (e: any) => {
     e.preventDefault();
@@ -37,9 +28,9 @@ export default function Home() {
 
     if (res.loggedOut) {
       localStorage.removeItem("token");
+      localStorage.removeItem("username");
 
-      setToken("");
-      setUsername("");
+      setContext({ token: null, username: null });
     }
   };
 
@@ -63,7 +54,7 @@ export default function Home() {
           )}
         </>
       ) : (
-        <LoginForm setToken={setToken} setUsername={setUsername} />
+        <LoginForm setContext={setContext} />
       )}
     </>
   );

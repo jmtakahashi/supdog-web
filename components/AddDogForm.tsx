@@ -55,9 +55,9 @@ const AddDogForm = () => {
   };
 
   return (
-    <div>
-      <h2>Add a Dog</h2>
+    <div className="min-h-screen flex items-center justify-center flex-col">
       <form>
+        <h1>Add a Dog</h1>
         <div>
           <label>Name</label>
           <input

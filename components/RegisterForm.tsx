@@ -66,7 +66,9 @@ const RegisterForm = () => {
       <form className="w-full max-w-md p-6">
         <h1 className="text-2xl text-center p-8">Register</h1>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Username</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Username
+          </label>
           <input
             type="username"
             name="username"
@@ -77,7 +79,9 @@ const RegisterForm = () => {
           />
         </div>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Email
+          </label>
           <input
             type="email"
             name="email"
@@ -88,7 +92,9 @@ const RegisterForm = () => {
           />
         </div>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Password
+          </label>
           <input
             type="password"
             name="password"

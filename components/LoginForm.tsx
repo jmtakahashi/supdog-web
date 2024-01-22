@@ -7,11 +7,10 @@ import Link from "next/link";
 import LoginUser from "../api/loginUser";
 
 interface LoginProps {
-  setToken?: any;
-  setUsername?: any;
+  setContext?: any;
 }
 
-const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
+const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
@@ -39,7 +38,6 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
       const res = await LoginUser(user);
 
       // res will be an object with 'error' or 'response + users'
-
       if (res.error) {
         setMessage(res.error.message);
       } else {
@@ -52,8 +50,7 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
         localStorage.setItem("token", JSON.stringify(token));
         localStorage.setItem("username", JSON.stringify(username));
 
-        setToken(token);
-        setUsername(username);
+        setContext({ token, username });
       }
     } else {
       setMessage("Please fill in all fields!");
@@ -63,9 +60,11 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
   return (
     <div className="min-h-screen flex items-center justify-center flex-col">
       <form className="w-full max-w-md p-6">
-      <h1 className="text-2xl text-center p-8">Login</h1>
+        <h1 className="text-2xl text-center p-8">Login</h1>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Email
+          </label>
           <input
             type="email"
             name="email"
@@ -76,7 +75,9 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
           />
         </div>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Password
+          </label>
           <input
             type="password"
             name="password"
@@ -96,7 +97,10 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
       </button>
 
       <div className="m-3">
-        Don&apos;t have account? <Link href="/register" className="text-blue-500 font-semibold">Register here!</Link>
+        Don&apos;t have account?{" "}
+        <Link href="/register" className="text-blue-500 font-semibold">
+          Register here!
+        </Link>
       </div>
 
       <div>{message ? message : null}</div>
