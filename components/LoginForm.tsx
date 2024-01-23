@@ -63,20 +63,31 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
   return (
     <div className="min-h-screen flex items-center justify-center flex-col">
       <form className="w-full max-w-md p-6">
-      <h1 className="text-2xl text-center p-8">Login</h1>
+        <h1 className="text-2xl text-center p-8">Login</h1>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Email</label>
+          <label
+            htmlFor="email"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Email
+          </label>
           <input
             type="email"
             name="email"
             id="email"
+            autoComplete="true"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.email}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
+          <label
+            htmlFor="password"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Password
+          </label>
           <input
             type="password"
             name="password"
@@ -96,7 +107,10 @@ const LoginForm: React.FC<LoginProps> = ({ setToken, setUsername }) => {
       </button>
 
       <div className="m-3">
-        Don&apos;t have account? <Link href="/register" className="text-blue-500 font-semibold">Register here!</Link>
+        Don&apos;t have account?{" "}
+        <Link href="/register" className="text-blue-500 font-semibold">
+          Register here!
+        </Link>
       </div>
 
       <div>{message ? message : null}</div>
