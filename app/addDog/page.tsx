@@ -15,8 +15,6 @@ export default function AddDog() {
   const [context, setContext] = useContext(AuthContext);
   const { token, username } = context;
 
-  console.log(token);
-
   return (
     <main>
       {token ? (
