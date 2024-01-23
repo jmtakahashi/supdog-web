@@ -8,6 +8,8 @@ import AddDog from "../api/addDog";
 
 type NewDog = {
   name: string;
+  breed?: string;
+  birthday?: string;
 };
 
 const AddDogForm = () => {
@@ -15,6 +17,8 @@ const AddDogForm = () => {
 
   const [formValues, setFormValues] = useState({
     name: "",
+    breed: "",
+    birthday: "",
   });
   const [message, setMessage] = useState("");
 
@@ -36,6 +40,8 @@ const AddDogForm = () => {
 
       setFormValues(() => ({
         name: "",
+        breed: "",
+        birthday: "",
       }));
 
       const res = await AddDog(newDog);
