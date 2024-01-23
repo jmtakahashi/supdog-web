@@ -33,7 +33,7 @@ const RegisterForm = () => {
     if (
       newUser.username !== "" &&
       newUser.email !== "" &&
-      newUser.email !== ""
+      newUser.password !== ""
     ) {
       setFormValues(() => ({
         username: "",
@@ -43,15 +43,19 @@ const RegisterForm = () => {
 
       const res = await RegisterUser(newUser);
 
-      // res will be an object with 'error' or 'response + data'
-
+      // res will be an object with {error} or {response, data}
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        localStorage.setItem(
-          "token",
-          JSON.stringify(res?.response?.data?.session?.access_token || "")
-        );
+        const token: string = res?.response?.data?.session?.access_token || "";
+        localStorage.setItem("token", JSON.stringify(token));
+
+        // using narrowing to satisfy typescript
+        if (res.data && res.data.length > 0) {
+          const username: string = res.data[0].username || "";
+          localStorage.setItem("username", JSON.stringify(username));
+        }
+
         router.push("/");
       }
     } else {
