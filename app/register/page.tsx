@@ -2,7 +2,7 @@ export const metadata = {
   title: "Register",
 };
 
-import RegisterForm from "@/components/RegisterForm";
+import RegisterForm from "@/app/components/RegisterForm";
 
 export default function Register() {
   return (

@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 
-import LogPoop from "@/api/logPoop";
-import GetPoops, { Poop } from "@/api/getPoops";
+import LogPoop from "@/app/api/logPoop";
+import GetPoops, { Poop } from "@/app/api/getPoops";
 
 interface LogsProps {
   dogId: string;

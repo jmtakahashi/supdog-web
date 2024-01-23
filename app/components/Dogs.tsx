@@ -2,7 +2,7 @@
 
 // Import necessary dependencies
 import React, { useState, useEffect, ChangeEvent } from "react";
-import LogPoop from "@/api/logPoop";
+import LogPoop from "@/app/api/logPoop";
 import Link from "next/link";
 
 import GetDogs, { Dog } from "../api/getDogs";

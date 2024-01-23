@@ -2,13 +2,13 @@
 
 import { useState, useContext } from "react";
 
-import LoginForm from "@/components/LoginForm";
+import LoginForm from "@/app/components/LoginForm";
 
-import Logs from "@/components/Logs";
+import Logs from "@/app/components/Logs";
 
-import LogoutUser from "@/api/logoutUser";
-import Dogs from "@/components/Dogs";
-import { Dog } from "@/api/getDogs";
+import LogoutUser from "@/app/api/logoutUser";
+import Dogs from "@/app/components/Dogs";
+import { Dog } from "@/app/api/getDogs";
 
 // context
 import { AuthContext } from "./auth-provider";
