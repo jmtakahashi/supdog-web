@@ -84,7 +84,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
   };
 
   return (
-    <div>
+    <div className="w-full max-w-md p-6">
       <button onClick={handleAddItem}>add log</button>
 
       {latestLog && <div style={animationStyle}>💩 added!</div>}

@@ -57,31 +57,31 @@ const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
   }, []);
 
   return (
-    <div className="container mx-auto p-8">
-      <h1 className="text-3xl font-bold mb-6">Who&apos;s pooping?</h1>
+    <div className="w-full max-w-md p-6">
+      <h2 className="text-3xl font-bold mb-6">Who&apos;s pooping?</h2>
+      {dogs.length > 0 ? (
+        <fieldset className="mb-6">
+          {dogs.map((dog) => (
+            <div key={dog.id} className="flex items-center mb-2">
+              <label htmlFor={dog.id} className="text-lg cursor-pointer">
+                <input
+                  type="radio"
+                  id={dog.id}
+                  name="dog"
+                  value={dog.id}
+                  onChange={handleSelectDog}
+                  className="mr-2"
+                />
 
-      <fieldset className="mb-6">
-        {dogs.map((dog) => (
-          <div key={dog.id} className="flex items-center mb-2">
-            <label htmlFor={dog.id} className="text-lg cursor-pointer">
-              <input
-                type="radio"
-                id={dog.id}
-                name="dog"
-                value={dog.id}
-                onChange={handleSelectDog}
-                className="mr-2"
-              />
-
-              <span>{dog.name}</span>
-            </label>
-          </div>
-        ))}
-      </fieldset>
-
-      <p>
-        <Link href="/addDog">Add a Dog</Link>
-      </p>
+                <span>{dog.name}</span>
+              </label>
+            </div>
+          ))}
+        </fieldset>
+      ) : (
+        <p>No dogs added</p>
+      )}
+      <Link href="/addDog">Add a Dog</Link>
     </div>
   );
 };

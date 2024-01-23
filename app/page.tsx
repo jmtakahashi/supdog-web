@@ -6,7 +6,6 @@ import LoginForm from "@/app/components/LoginForm";
 
 import Logs from "@/app/components/Logs";
 
-import LogoutUser from "@/app/api/logoutUser";
 import Dogs from "@/app/components/Dogs";
 import { Dog } from "@/app/api/getDogs";
 
@@ -21,38 +20,14 @@ export default function Home() {
   //{ dogId: string }
   const [selectedDog, setSelectedDog] = useState<Dog | null>(null);
 
-  const handleLogout = async (e: any) => {
-    e.preventDefault();
-
-    const res = await LogoutUser();
-
-    if (res.loggedOut) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("username");
-
-      setContext({ token: null, username: null });
-    }
-  };
-
   return (
     <main>
       {token ? (
-        <>
-          <h1>Hello {username}</h1>
-
-          <button onClick={(e) => handleLogout(e)}>Logout</button>
-
+        <div className="min-h-screen flex items-center justify-center flex-col">
           <Dogs setSelectedDog={setSelectedDog} />
 
-          {selectedDog ? (
-            <>
-              {selectedDog.name}
-              <Logs dogId={selectedDog.id} />
-            </>
-          ) : (
-            "no dog selected"
-          )}
-        </>
+          {selectedDog ? <Logs dogId={selectedDog.id} /> : null}
+        </div>
       ) : (
         <LoginForm setContext={setContext} />
       )}
