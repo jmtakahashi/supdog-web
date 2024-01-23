@@ -7,8 +7,8 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 type DogData = {
   name: string;
-  breed: string;
-  birthday: string;
+  breed?: string;
+  birthday?: string;
 };
 
 const AddDog = async (dogData: DogData) => {

@@ -62,7 +62,6 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
       <form className="w-full max-w-md p-6">
         <h1 className="text-2xl text-center p-8">Login</h1>
         <div>
-
           <label
             htmlFor="email"
             className="block text-gray-700 text-sm font-bold mb-2"
@@ -80,7 +79,6 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
           />
         </div>
         <div>
-
           <label
             htmlFor="password"
             className="block text-gray-700 text-sm font-bold mb-2"

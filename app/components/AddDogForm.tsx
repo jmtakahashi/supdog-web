@@ -2,19 +2,19 @@
 
 import React, { useState } from "react";
 
+import { useRouter } from "next/navigation";
+
 import AddDog from "../api/addDog";
 
 type NewDog = {
   name: string;
-  breed: string;
-  birthday: string;
 };
 
 const AddDogForm = () => {
+  const router = useRouter();
+
   const [formValues, setFormValues] = useState({
     name: "",
-    breed: "",
-    birthday: "",
   });
   const [message, setMessage] = useState("");
 
@@ -36,8 +36,6 @@ const AddDogForm = () => {
 
       setFormValues(() => ({
         name: "",
-        breed: "",
-        birthday: "",
       }));
 
       const res = await AddDog(newDog);
@@ -48,6 +46,7 @@ const AddDogForm = () => {
         setMessage(res.error.message);
       } else {
         setMessage(`Successfully added ${res.data[0].name}`);
+        router.push("/");
       }
     } else {
       setMessage("Please fill in dog's name!");
