@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Register'
-}
+  title: "Register",
+};
 
 import RegisterForm from "@/components/RegisterForm";
 

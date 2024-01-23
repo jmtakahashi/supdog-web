@@ -79,7 +79,7 @@ const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
         ))}
       </fieldset>
 
-      <p className="text-blue-500">
+      <p>
         <Link href="/addDog">Add a Dog</Link>
       </p>
     </div>
