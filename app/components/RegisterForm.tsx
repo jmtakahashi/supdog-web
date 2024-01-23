@@ -47,17 +47,13 @@ const RegisterForm = () => {
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        localStorage.setItem(
-          "token",
-          JSON.stringify(res?.response?.data?.session?.access_token || "")
-        );
+        const token: string = res?.response?.data?.session?.access_token || "";
+        localStorage.setItem("token", JSON.stringify(token));
 
         // using narrowing to satisfy typescript
         if (res.data && res.data.length > 0) {
-          localStorage.setItem(
-            "username",
-            JSON.stringify(res.data[0].username || "")
-          );
+          const username: string = res.data[0].username || "";
+          localStorage.setItem("username", JSON.stringify(username));
         }
 
         router.push("/");
