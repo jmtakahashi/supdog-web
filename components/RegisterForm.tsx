@@ -28,8 +28,6 @@ const RegisterForm = () => {
   const handleRegisterUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    console.log("register button clicked");
-
     const newUser = formValues;
 
     if (
