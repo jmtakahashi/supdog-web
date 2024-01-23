@@ -56,41 +56,55 @@ const AddDogForm = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center flex-col">
-      <form>
-        <h1>Add a Dog</h1>
+      <form className="w-full max-w-md p-6">
+        <h1 className="text-2xl text-center p-8">Add a Dog</h1>
         <div>
-          <label>Name</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Name
+          </label>
           <input
             type="text"
             name="name"
             id="name"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.name}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label>Breed</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Breed
+          </label>
           <input
             type="text"
             name="breed"
             id="breed"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.breed}
             onChange={(e) => handleChange(e)}
           />
         </div>
         <div>
-          <label>Birthday</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Birthday
+          </label>
           <input
             type="date"
             name="birthday"
             id="birthday"
             autoComplete="false"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.birthday}
             onChange={(e) => handleChange(e)}
           />
         </div>
       </form>
-      <button onClick={(e) => handleAddDog(e)}>Add Dog</button>
+      <button
+        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        onClick={(e) => handleAddDog(e)}
+      >
+        Add Dog
+      </button>
 
       <div>{message ? message : null}</div>
     </div>
