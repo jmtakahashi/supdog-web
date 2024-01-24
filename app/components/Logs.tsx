@@ -22,6 +22,8 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
 
   const [message, setMessage] = useState<string | null>(null);
 
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   // function to add a log
   const handleAddItem = async () => {
     const timestamp = new Date().toLocaleString();
@@ -46,6 +48,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
   // get past poops to display
   useEffect(() => {
     const getPoopsData = async (id: string) => {
+      setIsLoading(true);
       try {
         const res = await GetPoops(id);
 
@@ -56,6 +59,8 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
       } catch (error: any) {
         console.error("Error fetching poops:", error.message);
       }
+
+      setIsLoading(false);
     };
 
     getPoopsData(dogId);
@@ -73,7 +78,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
 
   // styles
   const highlightStyle = {
-    backgroundColor: "yellow",
+    backgroundColor: "brown",
     transition: "border 0.5s ease",
   };
 
@@ -84,21 +89,40 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
   };
 
   return (
-    <div className="w-full max-w-md p-6">
-      <button onClick={handleAddItem}>add log</button>
+    <div id="logs-container" className="w-full p-6">
+      <button
+        className="w-full bg-brown-800 hover:bg-brown-900 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mb-6"
+        onClick={handleAddItem}
+      >
+        Add Log
+      </button>
 
-      {latestLog && <div style={animationStyle}>💩 added!</div>}
+      {latestLog && (
+        <div style={animationStyle}>
+          <span>💩 added!</span>
+        </div>
+      )}
 
       {message && <div>{message}</div>}
 
-      <ul>
-        {logs.map((log, index) => (
-          <li key={log.id} style={index === latestIndex ? highlightStyle : {}}>
-            💩 {log.timestamp}
-            <hr />
-          </li>
-        ))}
-      </ul>
+      {!isLoading ? (
+        <ul>
+          {logs.map((log, index) => (
+            <li
+              className="mb-2 bg-brown-300 p-2 rounded flex justify-between"
+              key={log.id}
+              style={index === latestIndex ? highlightStyle : {}}
+            >
+              <span id="emoji">💩</span>
+              <span>{log.timestamp}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-xl text-center text-brown-900 font-bold p-4">
+          Loading poops...
+        </p>
+      )}
     </div>
   );
 };

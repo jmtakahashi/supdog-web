@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
 
-import LoginUser from "../api/loginUser";
+import LoginUser from "@/app/api/loginUser";
 
 interface LoginProps {
   setContext?: any;
@@ -58,13 +59,23 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col">
-      <form className="w-full max-w-md p-6">
-        <h1 className="text-2xl text-center p-8">Login</h1>
-        <div>
+    <div
+      id="loginForm-container"
+      className="self-center flex items-center justify-center flex-col"
+    >
+      <Image
+        src="/supdog-logo.png"
+        width={200}
+        height={211}
+        alt="SupDog logo"
+        className="pt-4"
+      />
+      <form className="w-full p-4">
+        <h1 className="text-2xl text-center p-4">Login</h1>
+        <div className="mb-2">
           <label
             htmlFor="email"
-            className="block text-gray-700 text-sm font-bold mb-2"
+            className="block text-gray-700 text-sm font-bold mb-1"
           >
             Email
           </label>
@@ -81,7 +92,7 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
         <div>
           <label
             htmlFor="password"
-            className="block text-gray-700 text-sm font-bold mb-2"
+            className="block text-gray-700 text-sm font-bold mb-1"
           >
             Password
           </label>
@@ -103,9 +114,9 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
         Login
       </button>
 
-      <div className="m-3">
+      <div className="p-6">
         Don&apos;t have account?{" "}
-        <Link href="/register" className="text-blue-500 font-semibold">
+        <Link href="/register" className="text-white-500 font-semibold">
           Register here!
         </Link>
       </div>

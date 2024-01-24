@@ -2,8 +2,12 @@
 
 import React, { useState } from "react";
 
-import RegisterUser from "../api/registerUser";
+import Link from "next/link";
+import Image from "next/image";
+
 import { useRouter } from "next/navigation";
+
+import RegisterUser from "@/app/api/registerUser";
 
 const RegisterForm = () => {
   const router = useRouter();
@@ -64,11 +68,21 @@ const RegisterForm = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col">
-      <form className="w-full max-w-md p-6">
-        <h1 className="text-2xl text-center p-8">Register</h1>
-        <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">
+    <div
+      id="registerForm-container"
+      className="flex items-center justify-center flex-col"
+    >
+      <Image
+        src="/supdog-logo.png"
+        width={200}
+        height={211}
+        alt="SupDog logo"
+        className="pt-4"
+      />
+      <form className="w-full p-4">
+        <h1 className="text-2xl text-center p-4">Register</h1>
+        <div className="mb-2">
+          <label className="block text-gray-700 text-sm font-bold mb-1">
             Username
           </label>
           <input
@@ -80,8 +94,8 @@ const RegisterForm = () => {
             onChange={(e) => handleChange(e)}
           />
         </div>
-        <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">
+        <div className="mb-2">
+          <label className="block text-gray-700 text-sm font-bold mb-1">
             Email
           </label>
           <input
@@ -94,7 +108,7 @@ const RegisterForm = () => {
           />
         </div>
         <div>
-          <label className="block text-gray-700 text-sm font-bold mb-2">
+          <label className="block text-gray-700 text-sm font-bold mb-1">
             Password
           </label>
           <input
@@ -114,6 +128,12 @@ const RegisterForm = () => {
       >
         Register
       </button>
+
+      <div className="p-6">
+        <Link href="/" className="text-white-500 font-semibold">
+          Back to Login
+        </Link>
+      </div>
 
       <div>{message ? message : null}</div>
     </div>

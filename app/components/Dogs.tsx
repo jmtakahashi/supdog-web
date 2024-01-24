@@ -11,11 +11,12 @@ import { Dispatch, SetStateAction } from "react";
 
 // Define the DogsProps interface
 interface DogsProps {
+  selectedDog: Dog | null;
   setSelectedDog: Dispatch<SetStateAction<Dog | null>>;
 }
 
 // Define the Dogs component
-const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
+const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
   const [dogs, setDogs] = useState<Dog[]>([]);
 
   const [formData, setFormData] = useState({
@@ -57,22 +58,50 @@ const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
   }, []);
 
   return (
-    <div className="w-full max-w-md p-6">
-      <h2 className="text-3xl font-bold mb-6">Who&apos;s pooping?</h2>
+    <div id="dogs-container" className="w-full p-6">
+      <div
+        id="dogsHeading-container"
+        className="flex justify-between items-center  mb-6"
+      >
+        <h2 className="text-xl font-bold">
+          {!selectedDog ? (
+            <>Who&apos;s pooping&#63;</>
+          ) : (
+            <>
+              <span className="capitalize">{selectedDog.name}</span> is
+              pooping&#33;
+            </>
+          )}
+        </h2>
+
+        <Link
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+          href="/addDog"
+        >
+          Add a Dog
+        </Link>
+      </div>
       {dogs.length > 0 ? (
-        <fieldset className="mb-6">
+        <fieldset className="grid grid-cols-2 gap-4">
           {dogs.map((dog) => (
-            <div key={dog.id} className="flex items-center mb-2">
-              <label htmlFor={dog.id} className="text-lg cursor-pointer">
+            <div
+              key={dog.id}
+              className={`w-full flex items-center justify-center ${
+                selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
+              } py-2 px-4 rounded`}
+            >
+              <label
+                htmlFor={dog.id}
+                className="w-full text-md font-bold text-center cursor-pointer uppercase"
+              >
                 <input
                   type="radio"
                   id={dog.id}
                   name="dog"
                   value={dog.id}
                   onChange={handleSelectDog}
-                  className="mr-2"
+                  className="hidden"
                 />
-
                 <span>{dog.name}</span>
               </label>
             </div>
@@ -81,7 +110,6 @@ const Dogs: React.FC<DogsProps> = ({ setSelectedDog }) => {
       ) : (
         <p>No dogs added</p>
       )}
-      <Link href="/addDog">Add a Dog</Link>
     </div>
   );
 };
