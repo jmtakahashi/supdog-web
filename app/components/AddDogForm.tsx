@@ -93,7 +93,7 @@ const AddDogForm = () => {
           </div>
           <div className="mb-2">
             <label className="block text-gray-700 text-sm font-bold mb-1">
-              Breed
+              Breed (optional)
             </label>
             <input
               type="text"
@@ -106,7 +106,7 @@ const AddDogForm = () => {
           </div>
           <div>
             <label className="block text-gray-700 text-sm font-bold mb-1">
-              Birthday
+              Birthday (optional)
             </label>
             <input
               type="date"
