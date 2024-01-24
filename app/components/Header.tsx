@@ -3,16 +3,21 @@
 import { useContext } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
 
-import LogoutUser from "../api/logoutUser";
+import LogoutUser from "@/app/api/logoutUser";
 
 // context
 import { AuthContext } from "../auth-provider";
 
-export default function Header() {
+type HeaderProps = {
+  token?: string;
+};
+
+export default function Header({ token }: HeaderProps) {
   // context provider
   const [context, setContext] = useContext(AuthContext);
-  const { token, username } = context;
+  const { username } = context;
 
   const handleLogout = async (e: any) => {
     e.preventDefault();
@@ -28,13 +33,21 @@ export default function Header() {
   };
 
   return (
-    <header className="flex flex-row">
+    <header className="flex justify-between items-center p-6">
       <Link href="/">
-        <h1>SupDog</h1>
+        <Image
+          src="/supdog-logo.png"
+          alt="SupDog logo"
+          width={47}
+          height={50}
+        />
       </Link>
 
-      <h1>Hello {username}</h1>
-      <button onClick={(e) => handleLogout(e)}>Logout</button>
+      {token ? (
+        <p className="text-white-500 font-semibold">Hello, {username}</p>
+      ) : null}
+
+      {token ? <button onClick={(e) => handleLogout(e)}>Logout</button> : null}
     </header>
   );
 }

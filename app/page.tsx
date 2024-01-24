@@ -2,10 +2,9 @@
 
 import { useState, useContext } from "react";
 
+import Header from "@/app/components/Header";
 import LoginForm from "@/app/components/LoginForm";
-
 import Logs from "@/app/components/Logs";
-
 import Dogs from "@/app/components/Dogs";
 import { Dog } from "@/app/api/getDogs";
 
@@ -21,16 +20,22 @@ export default function Home() {
   const [selectedDog, setSelectedDog] = useState<Dog | null>(null);
 
   return (
-    <main>
-      {token ? (
-        <div className="min-h-screen flex items-center justify-center flex-col">
-          <Dogs setSelectedDog={setSelectedDog} />
+    <>
+      {token ? <Header token={token} /> : null}
+      <main>
+        {token ? (
+          <div
+            id="mainContent-container"
+            className="flex items-center justify-center flex-col"
+          >
+            <Dogs selectedDog={selectedDog} setSelectedDog={setSelectedDog} />
 
-          {selectedDog ? <Logs dogId={selectedDog.id} /> : null}
-        </div>
-      ) : (
-        <LoginForm setContext={setContext} />
-      )}
-    </main>
+            {selectedDog ? <Logs dogId={selectedDog.id} /> : null}
+          </div>
+        ) : (
+          <LoginForm setContext={setContext} />
+        )}
+      </main>
+    </>
   );
 }

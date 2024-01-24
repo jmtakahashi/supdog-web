@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import Header from "./components/Header";
-
 const inter = Inter({ subsets: ["latin"] });
 
 // context
@@ -24,11 +22,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <AuthProvider>
-          <Header />
-          {children}
-        </AuthProvider>
+      <body className={`bg-blue-100 ${inter.className}`}>
+        <div
+          id="container"
+          className="min-h-screen max-w-lg flex flex-col m-auto bg-blue-300"
+        >
+          <AuthProvider>{children}</AuthProvider>
+        </div>
       </body>
     </html>
   );
