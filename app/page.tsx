@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
+
+import Image from "next/image";
 
 import Header from "@/app/components/Header";
 import LoginForm from "@/app/components/LoginForm";
@@ -16,26 +18,48 @@ export default function Home() {
   const [context, setContext] = useContext(AuthContext);
   const { token, username } = context;
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   //{ dogId: string }
   const [selectedDog, setSelectedDog] = useState<Dog | null>(null);
 
+  useEffect(() => {
+    setIsLoading(false);
+  }, [context]);
+
   return (
     <>
-      {token ? <Header token={token} /> : null}
-      <main>
-        {token ? (
-          <div
-            id="mainContent-container"
-            className="flex items-center justify-center flex-col"
-          >
-            <Dogs selectedDog={selectedDog} setSelectedDog={setSelectedDog} />
+      {isLoading ? (
+        <main className="min-h-screen flex flex-col justify-center items-center">
+          <Image
+            src="/supdog-logo.png"
+            width={200}
+            height={211}
+            alt="SupDog logo"
+          />
+        </main>
+      ) : (
+        <>
+          {token ? <Header token={token} /> : null}
+          <main>
+            {token ? (
+              <div
+                id="mainContent-container"
+                className="flex items-center justify-center flex-col"
+              >
+                <Dogs
+                  selectedDog={selectedDog}
+                  setSelectedDog={setSelectedDog}
+                />
 
-            {selectedDog ? <Logs dogId={selectedDog.id} /> : null}
-          </div>
-        ) : (
-          <LoginForm setContext={setContext} />
-        )}
-      </main>
+                {selectedDog ? <Logs dogId={selectedDog.id} /> : null}
+              </div>
+            ) : (
+              <LoginForm setContext={setContext} />
+            )}
+          </main>
+        </>
+      )}
     </>
   );
 }
