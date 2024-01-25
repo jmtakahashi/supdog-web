@@ -52,6 +52,11 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
 
       try {
         const res = await GetDogs();
+
+        if (res.data && res.data.length == 1) {
+          setSelectedDog(res.data[0]);
+        }
+
         setDogs(res.data || []); // Use an empty array if res.data is undefined
       } catch (error: any) {
         console.error("Error fetching dogs:", error.message);
@@ -116,7 +121,9 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
               ))}
             </fieldset>
           ) : (
-            <p>No dogs added</p>
+            <p className="text-xl text-center text-brown-900 font-bold p-4">
+              Add a dog to get started!
+            </p>
           )}
         </>
       ) : (
