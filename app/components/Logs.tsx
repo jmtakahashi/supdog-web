@@ -5,14 +5,11 @@ import React, { useState, useEffect } from "react";
 import LogPoop from "@/app/api/logPoop";
 import GetPoops, { Poop } from "@/app/api/getPoops";
 
+import PoopButton from "@/app/components/PoopButton";
+
 interface LogsProps {
   dogId: string;
 }
-
-type NewLog = {
-  timestamp: string;
-  dog_id: string;
-};
 
 const Logs: React.FC<LogsProps> = ({ dogId }) => {
   const [logs, setLogs] = useState<Poop[]>([]);
@@ -25,7 +22,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   // function to add a log
-  const handleAddItem = async () => {
+  const handleAddPoop = async () => {
     const timestamp = new Date().toLocaleString();
 
     // log our poop before displaying the new poop to the user
@@ -78,29 +75,18 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
 
   // styles
   const highlightStyle = {
-    backgroundColor: "brown",
+    backgroundColor: "#a18072",
     transition: "border 0.5s ease",
-  };
-
-  const animationStyle = {
-    color: "blue",
-    fontWeight: "bold",
-    marginTop: "10px",
   };
 
   return (
     <div id="logs-container" className="w-full p-6">
-      <button
-        className="w-full bg-brown-800 hover:bg-brown-900 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mb-6"
-        onClick={handleAddItem}
-      >
-        Add Log
-      </button>
+      <PoopButton handleAddPoop={handleAddPoop} />
 
       {latestLog && (
-        <div style={animationStyle}>
-          <span>💩 added!</span>
-        </div>
+        <p className="text-xl text-center text-brown-800 font-bold p-2">
+          Log Added!
+        </p>
       )}
 
       {message && <div>{message}</div>}
