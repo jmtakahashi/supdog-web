@@ -5,7 +5,8 @@ import React, { useState, useEffect, ChangeEvent } from "react";
 import LogPoop from "@/app/api/logPoop";
 import Link from "next/link";
 
-import GetDogs, { Dog } from "../api/getDogs";
+import GetDogs, { Dog } from "@/app/api/getDogs";
+import DeleteDog from "@/app/api/deleteDog";
 
 import { Dispatch, SetStateAction } from "react";
 
@@ -29,6 +30,22 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
   const handleSelectDog = async (e: ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
     setFormData((prevData) => ({ ...prevData, dog: value }));
+  };
+
+  // Function to handle dog deletion
+  const handleDogDelete = async (id: string, name: string) => {
+    // confirmation dialog box
+    const confirmation = confirm(`Delete info for ${name}?`);
+
+    if (confirmation) {
+      await DeleteDog(id);
+
+      const removedDog = document.querySelector(`div[data-id="${id}"]`);
+
+      if (removedDog) removedDog.remove();
+
+      if (selectedDog && selectedDog.id == id) setSelectedDog(null);
+    }
   };
 
   // when form data updates, get the selected dog
