@@ -47,7 +47,14 @@ export default function Header({ token }: HeaderProps) {
         <p className="text-white-500 font-semibold">Hello, {username}</p>
       ) : null}
 
-      {token ? <button onClick={(e) => handleLogout(e)}>Logout</button> : null}
+      {token ? (
+        <button
+          className="bg-blue-500 hover:bg-blue-700 text-white text-xs py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+          onClick={(e) => handleLogout(e)}
+        >
+          Logout
+        </button>
+      ) : null}
     </header>
   );
 }
