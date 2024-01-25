@@ -20,6 +20,8 @@ interface DogsProps {
 const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
   const [dogs, setDogs] = useState<Dog[]>([]);
 
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   const [formData, setFormData] = useState({
     dog: "",
   });
@@ -63,12 +65,21 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
   // Fetch dogs data on component mount
   useEffect(() => {
     const getDogsData = async () => {
+      setIsLoading(true);
+
       try {
         const res = await GetDogs();
+
+        if (res.data && res.data.length == 1) {
+          setSelectedDog(res.data[0]);
+        }
+
         setDogs(res.data || []); // Use an empty array if res.data is undefined
       } catch (error: any) {
         console.error("Error fetching dogs:", error.message);
       }
+
+      setIsLoading(false);
     };
 
     getDogsData();
@@ -98,41 +109,44 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
           Add a Dog
         </Link>
       </div>
-      {dogs.length > 0 ? (
-        <fieldset className="grid grid-cols-2 gap-4">
-          {dogs.map((dog) => (
-            <div
-              data-id={dog.id}
-              key={dog.id}
-              className={`w-full flex items-center justify-center ${
-                selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
-              } py-2 px-4 rounded`}
-            >
-              <label
-                htmlFor={dog.id}
-                className="w-full text-md font-bold text-center cursor-pointer uppercase"
-              >
-                <input
-                  type="radio"
-                  id={dog.id}
-                  name="dog"
-                  value={dog.id}
-                  onChange={handleSelectDog}
-                  className="hidden"
-                />
-                <span>{dog.name}</span>
-              </label>
-              <span
-                className="text-xs font-bold text-brown-900 cursor-pointer"
-                onClick={(e) => handleDogDelete(dog.id, dog.name)}
-              >
-                X
-              </span>
-            </div>
-          ))}
-        </fieldset>
+      {!isLoading ? (
+        <>
+          {dogs.length > 0 ? (
+            <fieldset className="grid grid-cols-2 gap-4">
+              {dogs.map((dog) => (
+                <div
+                  key={dog.id}
+                  className={`w-full flex items-center justify-center ${
+                    selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
+                  } py-2 px-4 rounded`}
+                >
+                  <label
+                    htmlFor={dog.id}
+                    className="w-full text-md font-bold text-center cursor-pointer uppercase"
+                  >
+                    <input
+                      type="radio"
+                      id={dog.id}
+                      name="dog"
+                      value={dog.id}
+                      onChange={handleSelectDog}
+                      className="hidden"
+                    />
+                    <span>{dog.name}</span>
+                  </label>
+                </div>
+              ))}
+            </fieldset>
+          ) : (
+            <p className="text-xl text-center text-brown-900 font-bold p-4">
+              Add a dog to get started!
+            </p>
+          )}
+        </>
       ) : (
-        <p>No dogs added</p>
+        <p className="text-xl text-center text-brown-900 font-bold p-4">
+          Loading dogs...
+        </p>
       )}
     </div>
   );

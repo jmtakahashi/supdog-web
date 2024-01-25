@@ -12,15 +12,14 @@ type DogData = {
 };
 
 const AddDog = async (dogData: DogData) => {
+  // format dogData
+  const newDogData: DogData = { name: dogData.name };
+  if (dogData.breed) newDogData.breed = dogData.breed;
+  if (dogData.birthday) newDogData.birthday = dogData.birthday;
+
   const { data, error } = await supabase
     .from("dogs")
-    .insert([
-      {
-        name: dogData.name,
-        breed: dogData.breed,
-        birthday: dogData.birthday,
-      },
-    ])
+    .insert([newDogData])
     .select();
 
   if (error) {
