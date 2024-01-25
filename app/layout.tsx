@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fuzzy_Bubbles } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const fuzzyBubbles = Fuzzy_Bubbles({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 // context
 import AuthProvider from "./auth-provider";
@@ -22,7 +25,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`bg-blue-100 ${inter.className}`}>
+      <body className={`bg-blue-100 ${fuzzyBubbles.className}`}>
         <div
           id="container"
           className="min-h-screen max-w-lg flex flex-col m-auto bg-blue-300"
