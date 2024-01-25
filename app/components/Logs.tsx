@@ -100,7 +100,8 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
               style={index === latestIndex ? highlightStyle : {}}
             >
               <span id="emoji">💩</span>
-              <span>{log.timestamp}</span>
+              <span>{log.timestamp.split(",")[0]}</span>
+              <span>{log.timestamp.split(",")[1]}</span>
             </li>
           ))}
         </ul>
