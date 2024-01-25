@@ -5,7 +5,8 @@ import React, { useState, useEffect, ChangeEvent } from "react";
 import LogPoop from "@/app/api/logPoop";
 import Link from "next/link";
 
-import GetDogs, { Dog } from "../api/getDogs";
+import GetDogs, { Dog } from "@/app/api/getDogs";
+import DeleteDog from "@/app/api/deleteDog";
 
 import { Dispatch, SetStateAction } from "react";
 
@@ -17,6 +18,8 @@ interface DogsProps {
 
 // Define the Dogs component
 const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
+  console.log(selectedDog);
+
   const [dogs, setDogs] = useState<Dog[]>([]);
 
   const [formData, setFormData] = useState({
@@ -25,8 +28,27 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
 
   // Function to handle dog selection
   const handleSelectDog = async (e: ChangeEvent<HTMLInputElement>) => {
+    console.log("clicked");
     const { value } = e.target;
     setFormData((prevData) => ({ ...prevData, dog: value }));
+  };
+
+  // Function to handle dog deletion
+  const handleDogDelete = async (id: string, name: string) => {
+    // confirmation dialog box
+    const confirmation = confirm(`Delete info for ${name}?`);
+
+    if (confirmation) {
+      await DeleteDog(id);
+
+      const removedDog = document.getElementById(id);
+
+      removedDog?.remove();
+
+      if (selectedDog && selectedDog.id == id) {
+        setSelectedDog(null);
+      }
+    }
   };
 
   // when form data updates, get the selected dog
@@ -85,6 +107,7 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
         <fieldset className="grid grid-cols-2 gap-4">
           {dogs.map((dog) => (
             <div
+              id={dog.id}
               key={dog.id}
               className={`w-full flex items-center justify-center ${
                 selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
@@ -104,6 +127,12 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
                 />
                 <span>{dog.name}</span>
               </label>
+              <span
+                className="text-xs font-bold text-brown-900 bg-white cursor-pointer"
+                onClick={(e) => handleDogDelete(dog.id, dog.name)}
+              >
+                X
+              </span>
             </div>
           ))}
         </fieldset>
