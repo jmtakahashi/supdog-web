@@ -18,8 +18,6 @@ interface DogsProps {
 
 // Define the Dogs component
 const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
-  console.log(selectedDog);
-
   const [dogs, setDogs] = useState<Dog[]>([]);
 
   const [formData, setFormData] = useState({
@@ -28,7 +26,6 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
 
   // Function to handle dog selection
   const handleSelectDog = async (e: ChangeEvent<HTMLInputElement>) => {
-    console.log("clicked");
     const { value } = e.target;
     setFormData((prevData) => ({ ...prevData, dog: value }));
   };
@@ -41,13 +38,11 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
     if (confirmation) {
       await DeleteDog(id);
 
-      const removedDog = document.getElementById(id);
+      const removedDog = document.querySelector(`div[data-id="${id}"]`);
 
-      removedDog?.remove();
+      if (removedDog) removedDog.remove();
 
-      if (selectedDog && selectedDog.id == id) {
-        setSelectedDog(null);
-      }
+      if (selectedDog && selectedDog.id == id) setSelectedDog(null);
     }
   };
 
@@ -107,7 +102,7 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
         <fieldset className="grid grid-cols-2 gap-4">
           {dogs.map((dog) => (
             <div
-              id={dog.id}
+              data-id={dog.id}
               key={dog.id}
               className={`w-full flex items-center justify-center ${
                 selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
@@ -128,7 +123,7 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
                 <span>{dog.name}</span>
               </label>
               <span
-                className="text-xs font-bold text-brown-900 bg-white cursor-pointer"
+                className="text-xs font-bold text-brown-900 cursor-pointer"
                 onClick={(e) => handleDogDelete(dog.id, dog.name)}
               >
                 X
