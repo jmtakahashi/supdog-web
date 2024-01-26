@@ -115,10 +115,11 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
             <fieldset className="grid grid-cols-2 gap-4">
               {dogs.map((dog) => (
                 <div
+                  data-id={dog.id}
                   key={dog.id}
                   className={`w-full flex items-center justify-center ${
                     selectedDog?.id === dog.id ? "bg-brown-400" : "bg-blue-400"
-                  } py-2 px-4 rounded`}
+                  } hover:bg-blue-500 py-2 px-4 rounded`}
                 >
                   <label
                     htmlFor={dog.id}
@@ -134,6 +135,12 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
                     />
                     <span>{dog.name}</span>
                   </label>
+                  <span
+                    className="text-xs font-bold text-brown-900 cursor-pointer"
+                    onClick={(e) => handleDogDelete(dog.id, dog.name)}
+                  >
+                    X
+                  </span>
                 </div>
               ))}
             </fieldset>
