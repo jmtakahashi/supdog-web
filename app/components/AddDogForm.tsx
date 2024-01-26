@@ -48,8 +48,6 @@ const AddDogForm = () => {
     if (formValues.name !== "") {
       const newDog: NewDog = { ...formValues };
 
-      console.log(newDog);
-
       setFormValues(() => ({
         name: "",
         breed: "",
