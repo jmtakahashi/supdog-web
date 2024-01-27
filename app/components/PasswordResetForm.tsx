@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -27,6 +27,26 @@ const PasswordResetForm = () => {
       [name]: value,
     }));
   };
+
+  /**
+   * Step 2: Once the user is redirected back to your application,
+   * ask the user to reset their password.
+   */
+  useEffect(() => {
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event == "PASSWORD_RECOVERY") {
+        const newPassword = prompt(
+          "What would you like your new password to be?"
+        );
+        const { data, error } = await supabase.auth.updateUser({
+          password: newPassword,
+        });
+
+        if (data) alert("Password updated successfully!");
+        if (error) alert("There was an error updating your password.");
+      }
+    });
+  }, []);
 
   const handleResetPassword = async (e: any): Promise<void> => {
     e.preventDefault();
