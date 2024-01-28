@@ -1,5 +1,3 @@
-"use client";
-
 import JSConfetti from "js-confetti";
 
 interface PoopButtonProps {

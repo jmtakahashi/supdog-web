@@ -9,12 +9,15 @@ import LogoutUser from "@/app/api/logoutUser";
 
 // context
 import { AuthContext } from "../auth-provider";
+import { useRouter } from "next/navigation";
 
 type HeaderProps = {
   token?: string;
 };
 
 export default function Header({ token }: HeaderProps) {
+  const router = useRouter();
+
   // context provider
   const [context, setContext] = useContext(AuthContext);
   const { username } = context;
@@ -29,6 +32,8 @@ export default function Header({ token }: HeaderProps) {
       localStorage.removeItem("username");
 
       setContext({ token: null, username: null });
+
+      router.push("/");
     }
   };
 
@@ -36,6 +41,7 @@ export default function Header({ token }: HeaderProps) {
     <header className="flex justify-between items-center p-6">
       <Link href="/">
         <Image
+          priority
           src="/supdog-logo.png"
           alt="SupDog logo"
           width={47}
