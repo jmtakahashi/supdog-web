@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 
-import LogPoop from "@/app/api/logPoop";
+import AddPoop from "@/app/api/addPoop";
 import GetPoops, { Poop } from "@/app/api/getPoops";
 
 import PoopButton from "@/app/components/PoopButton";
@@ -27,7 +27,7 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
 
     // log our poop before displaying the new poop to the user
     // res.data will be our new log with the id attached
-    const res = await LogPoop(dogId, timestamp);
+    const res = await AddPoop(dogId, timestamp);
 
     if (res.error) {
       setMessage(

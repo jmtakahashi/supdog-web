@@ -1,8 +1,7 @@
-import {
-  createClient,
-  PostgrestError,
-  PostgrestResponse,
-} from "@supabase/supabase-js";
+import { PostgrestError, PostgrestResponse } from "@supabase/supabase-js";
+
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+const supabase = createClientComponentClient();
 
 // Assuming your Dog data has an 'id' property
 export type Dog = {
@@ -17,11 +16,6 @@ type DogsResponse = {
   data?: Dog[];
   error?: PostgrestError;
 };
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_KEY || "";
-
-const supabase = createClient(supabaseUrl, supabaseKey);
 
 const GetDogs = async (): Promise<DogsResponse> => {
   const { data, error }: PostgrestResponse<Dog> = await supabase

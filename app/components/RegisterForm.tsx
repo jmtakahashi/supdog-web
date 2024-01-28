@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -9,8 +9,14 @@ import { useRouter } from "next/navigation";
 
 import RegisterUser from "@/app/api/registerUser";
 
+// context
+import { AuthContext } from "@/app/auth-provider";
+
 const RegisterForm = () => {
   const router = useRouter();
+
+  // context provider
+  const [context, setContext] = useContext(AuthContext);
 
   const [formValues, setFormValues] = useState({
     username: "",
@@ -54,13 +60,15 @@ const RegisterForm = () => {
         const token: string = res?.response?.data?.session?.access_token || "";
         localStorage.setItem("token", JSON.stringify(token));
 
-        // using narrowing to satisfy typescript
-        if (res.data && res.data.length > 0) {
-          const username: string = res.data[0].username || "";
-          localStorage.setItem("username", JSON.stringify(username));
-        }
+        const users: any[] = res?.data || [];
+        const username: string = users[0].username || "";
 
-        router.push("/");
+        localStorage.setItem("token", JSON.stringify(token));
+        localStorage.setItem("username", JSON.stringify(username));
+
+        setContext({ token, username });
+
+        router.refresh();
       }
     } else {
       setMessage("Please fill in all fields!");
@@ -74,9 +82,9 @@ const RegisterForm = () => {
     >
       <Image
         src="/supdog-logo.png"
+        alt="SupDog logo"
         width={200}
         height={211}
-        alt="SupDog logo"
         className="pt-4"
       />
       <form className="w-full p-4">
