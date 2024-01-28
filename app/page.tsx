@@ -11,7 +11,7 @@ import Dogs from "@/app/components/Dogs";
 import { Dog } from "@/app/api/getDogs";
 
 // context
-import { AuthContext } from "./auth-provider";
+import { AuthContext } from "@/app/auth-provider";
 
 export default function Home() {
   // context provider
@@ -25,17 +25,18 @@ export default function Home() {
 
   useEffect(() => {
     setIsLoading(false);
-  }, [context]);
+  }, []);
 
   return (
     <>
       {isLoading ? (
         <main className="min-h-screen flex flex-col justify-center items-center">
           <Image
+            priority
             src="/supdog-logo.png"
+            alt="SupDog logo"
             width={200}
             height={211}
-            alt="SupDog logo"
           />
         </main>
       ) : (

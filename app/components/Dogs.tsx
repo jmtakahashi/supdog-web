@@ -2,7 +2,6 @@
 
 // Import necessary dependencies
 import React, { useState, useEffect, ChangeEvent } from "react";
-import LogPoop from "@/app/api/logPoop";
 import Link from "next/link";
 
 import GetDogs, { Dog } from "@/app/api/getDogs";
@@ -83,7 +82,7 @@ const Dogs: React.FC<DogsProps> = ({ selectedDog, setSelectedDog }) => {
     };
 
     getDogsData();
-  }, []);
+  }, [setSelectedDog]);
 
   return (
     <div id="dogs-container" className="w-full p-6">

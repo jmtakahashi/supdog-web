@@ -6,12 +6,15 @@ import Link from "next/link";
 import Image from "next/image";
 
 import LoginUser from "@/app/api/loginUser";
+import { useRouter } from "next/navigation";
 
 interface LoginProps {
   setContext?: any;
 }
 
 const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
+  const router = useRouter();
+
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
 
@@ -43,7 +46,6 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
         setMessage(res.error.message);
       } else {
         const token: string = res?.response?.data?.session?.access_token || "";
-        const userId: string = res?.response?.data?.user?.id || "";
 
         const users: any[] = res?.users || [];
         const username: string = users[0].username || "";
@@ -52,6 +54,8 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
         localStorage.setItem("username", JSON.stringify(username));
 
         setContext({ token, username });
+
+        router.refresh();
       }
     } else {
       setMessage("Please fill in all fields!");
@@ -65,12 +69,12 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
     >
       <Image
         src="/supdog-logo.png"
+        alt="SupDog logo"
         width={200}
         height={211}
-        alt="SupDog logo"
         className="pt-4"
       />
-      <form className="w-full p-4">
+      <form className="w-full p-4" action="/auth/login" method="post">
         <h1 className="text-2xl text-center p-4">Login</h1>
         <div className="mb-2">
           <label
