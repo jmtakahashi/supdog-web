@@ -11,7 +11,8 @@ export const metadata = {
 };
 
 export default async function ForgotPassword() {
-  const supabase = createServerComponentClient({ cookies });
+  const cookieStore = cookies();
+  const supabase = createServerComponentClient({ cookies: () => cookieStore });
 
   const {
     data: { session },
