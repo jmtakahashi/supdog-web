@@ -1,7 +1,8 @@
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
 const ResetPassword = async (password: string) => {
+  const supabase = createClientComponentClient();
+
   const { data, error } = await supabase.auth.updateUser({
     password: password,
   });

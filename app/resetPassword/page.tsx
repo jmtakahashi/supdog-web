@@ -2,24 +2,28 @@ import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 
 import { cookies } from "next/headers";
 
+import { redirect } from "next/navigation";
+
+import PasswordResetForm from "@/app/components/PasswordResetForm";
+
 export const metadata = {
   title: "Reset Password",
 };
 
-import PasswordResetForm from "@/app/components/PasswordResetForm";
-
 export default async function ResetPassword() {
-  const cookieStore = cookies();
-
-  const supabase = createServerComponentClient({
-    cookies: () => cookieStore,
-  });
+  const supabase = createServerComponentClient({ cookies });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  console.log(user);
+  console.log("session: ", session);
 
-  return <main>{user && <PasswordResetForm />}</main>;
+  if (!session) redirect("/");
+
+  return (
+    <main>
+      <PasswordResetForm />
+    </main>
+  );
 }

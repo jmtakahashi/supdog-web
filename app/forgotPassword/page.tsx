@@ -2,6 +2,8 @@ import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 
 import { cookies } from "next/headers";
 
+import { redirect } from "next/navigation";
+
 import SendLoginLinkEmailForm from "@/app/components/SendLoginLinkEmailForm";
 
 export const metadata = {
@@ -9,15 +11,17 @@ export const metadata = {
 };
 
 export default async function ForgotPassword() {
-  const cookieStore = cookies();
-
-  const supabase = createServerComponentClient({
-    cookies: () => cookieStore,
-  });
+  const supabase = createServerComponentClient({ cookies });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  return <main>{!user && <SendLoginLinkEmailForm />}</main>;
+  if (session) redirect("/");
+
+  return (
+    <main>
+      <SendLoginLinkEmailForm />
+    </main>
+  );
 }

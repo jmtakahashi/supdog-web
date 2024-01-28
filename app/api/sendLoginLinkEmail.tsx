@@ -1,7 +1,8 @@
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
 const SendLoginLinkEmail = async (emailAddress: string) => {
+  const supabase = createClientComponentClient();
+
   const getURL = () => {
     let url =
       process?.env?.NEXT_PUBLIC_SITE_URL ?? // Set this to your site URL in production env.
@@ -16,7 +17,7 @@ const SendLoginLinkEmail = async (emailAddress: string) => {
 
   let { data, error } = await supabase.auth.resetPasswordForEmail(
     emailAddress,
-    { redirectTo: getURL() + "/resetPassword" }
+    { redirectTo: getURL() + "auth/callback" }
   );
 
   if (error) {

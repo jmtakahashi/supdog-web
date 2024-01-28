@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -16,7 +16,8 @@ const PasswordResetForm = () => {
     password: "",
     confirmPassword: "",
   });
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<String>("");
+  const [success, setSuccess] = useState<Boolean>(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const name = e.target.name;
@@ -48,14 +49,22 @@ const PasswordResetForm = () => {
         if (res.error) {
           setMessage(res.error.message);
         } else {
-          setMessage("Password reset!");
-          router.push("/");
+          setMessage(
+            "Password reset! You are being redirected to the home page..."
+          );
+          setSuccess(true);
         }
       }
     } else {
       setMessage("Please enter a password and confirm!");
     }
   };
+
+  useEffect(() => {
+    if (success === true) {
+      const redirectTimer = setTimeout(() => router.push("/"), 5000);
+    }
+  }, [success, router]);
 
   return (
     <div
@@ -106,20 +115,25 @@ const PasswordResetForm = () => {
           />
         </div>
       </form>
-      <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-        onClick={(e) => handleResetPassword(e)}
-      >
-        Set Password
-      </button>
-
+      {success && message ? (
+        <div id="success" className="py-2 px-6 text-center">
+          <span className="font-bold">{message}</span>
+        </div>
+      ) : (
+        <button
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+          onClick={(e) => handleResetPassword(e)}
+        >
+          Set Password
+        </button>
+      )}
       <div className="p-6">
         <Link href="/" className="text-white-500 font-semibold">
           Back to Login
         </Link>
       </div>
 
-      <div>{message ? message : null}</div>
+      {!success && message ? <div id="notices">{message}</div> : null}
     </div>
   );
 };
