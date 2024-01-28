@@ -37,7 +37,7 @@ const SendLoginLinkEmailForm = () => {
       const res = await SendLoginLinkEmail(emailAddress);
 
       // res will be an object with {error} or {data}
-      if (res?.error) {
+      if (res.error) {
         setMessage(res.error.message);
       } else {
         setSuccess(true);

@@ -13,7 +13,11 @@ import LoginUser from "@/app/api/loginUser";
 // context
 import { AuthContext } from "@/app/auth-provider";
 
-const PasswordResetForm = () => {
+interface PasswordResetProps {
+  session: any;
+}
+
+const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
   const router = useRouter();
 
   // context provider
@@ -56,8 +60,11 @@ const PasswordResetForm = () => {
         if (res.error) {
           setMessage(res.error.message);
         } else {
-          // if password reset succeds, set the context by logging the user in
-          const email = res.data.user.email || "";
+          // if password reset succeeds, set the context
+
+          // session is passed from page.tsx
+          const token: string = session.access_token || "";
+          const email: string = session.user.email || "";
 
           const user = { password: newPassword, email };
 
@@ -67,9 +74,6 @@ const PasswordResetForm = () => {
           if (loginRes.error) {
             setMessage(loginRes.error.message);
           } else {
-            const token: string =
-              loginRes?.response?.data?.session?.access_token || "";
-
             const users: any[] = loginRes?.users || [];
             const username: string = users[0].username || "";
 

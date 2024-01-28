@@ -22,7 +22,7 @@ export default async function ResetPassword() {
 
   return (
     <main>
-      <PasswordResetForm />
+      <PasswordResetForm session={session} />
     </main>
   );
 }
