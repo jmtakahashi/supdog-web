@@ -1,16 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
 
 import { useRouter } from "next/navigation";
 
-import ResetPassword from "@/app/api/resetPassword";
+import UpdateUser from "@/app/api/upateUser";
+import LoginUser from "@/app/api/loginUser";
+
+// context
+import { AuthContext } from "@/app/auth-provider";
 
 const PasswordResetForm = () => {
   const router = useRouter();
+
+  // context provider
+  const [context, setContext] = useContext(AuthContext);
 
   const [formValues, setFormValues] = useState({
     password: "",
@@ -36,19 +43,42 @@ const PasswordResetForm = () => {
       if (formValues.password !== formValues.confirmPassword) {
         setMessage("Passwords do not match!");
       } else {
-        const newPassword = formValues.password;
+        const newPassword: string = formValues.password;
 
         setFormValues(() => ({
           password: "",
           confirmPassword: "",
         }));
 
-        const res = await ResetPassword(newPassword);
+        const res = await UpdateUser(newPassword);
 
         // res will be an object with {error} or {data}
         if (res.error) {
           setMessage(res.error.message);
         } else {
+          // if password reset succeds, set the context by logging the user in
+          const email = res.data.user.email || "";
+
+          const user = { password: newPassword, email };
+
+          const loginRes = await LoginUser(user);
+
+          // loginRes will be an object with 'error' or 'response + users'
+          if (loginRes.error) {
+            setMessage(loginRes.error.message);
+          } else {
+            const token: string =
+              loginRes?.response?.data?.session?.access_token || "";
+
+            const users: any[] = loginRes?.users || [];
+            const username: string = users[0].username || "";
+
+            localStorage.setItem("token", JSON.stringify(token));
+            localStorage.setItem("username", JSON.stringify(username));
+
+            setContext({ token, username });
+          }
+
           setMessage(
             "Password reset! You are being redirected to the home page..."
           );
