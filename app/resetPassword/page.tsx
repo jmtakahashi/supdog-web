@@ -18,8 +18,6 @@ export default async function ResetPassword() {
     data: { session },
   } = await supabase.auth.getSession();
 
-  console.log("session: ", session);
-
   if (!session) redirect("/");
 
   return (
