@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 import RegisterForm from "@/app/components/RegisterForm";
-import ReturnToMain from "../components/ReturnToMain";
+import { redirect } from "next/navigation";
 
 export default async function Register() {
   const cookieStore = cookies();
@@ -19,5 +19,9 @@ export default async function Register() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  return <main>{!user ? <RegisterForm /> : <ReturnToMain />}</main>;
+  if (user) {
+    redirect("/");
+  }
+
+  return <main>{!user && <RegisterForm />}</main>;
 }

@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 import AddDogForm from "@/app/components/AddDogForm";
-import ReturnToMain from "../components/ReturnToMain";
+import { redirect } from "next/navigation";
 
 export default async function AddDog() {
   const cookieStore = cookies();
@@ -19,5 +19,9 @@ export default async function AddDog() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  return <main>{user ? <AddDogForm /> : <ReturnToMain />}</main>;
+  if (!user) {
+    redirect("/");
+  }
+
+  return <main>{user && <AddDogForm />}</main>;
 }
