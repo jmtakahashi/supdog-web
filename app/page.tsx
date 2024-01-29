@@ -4,7 +4,6 @@ import { useState, useEffect, useContext } from "react";
 
 import Image from "next/image";
 
-import Header from "@/app/components/Header";
 import LoginForm from "@/app/components/LoginForm";
 import Logs from "@/app/components/Logs";
 import Dogs from "@/app/components/Dogs";
@@ -41,7 +40,6 @@ export default function Home() {
         </main>
       ) : (
         <>
-          {token ? <Header token={token} /> : null}
           <main>
             {token ? (
               <div
