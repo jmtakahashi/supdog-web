@@ -117,13 +117,25 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
       </button>
 
       <div className="p-6">
-        Don&apos;t have account?{" "}
-        <Link href="/register" className="text-white-500 font-semibold">
-          Register here!
-        </Link>
+        <p className="text-center mb-2">
+          Don&apos;t have account?{" "}
+          <Link href="/register" className="text-white-500 font-semibold">
+            Register here!
+          </Link>
+        </p>
+        <p className="text-center">
+          Forgot password?{" "}
+          <Link href="/forgotPassword" className="text-white-500 font-semibold">
+            Click here!
+          </Link>
+        </p>
       </div>
 
-      <div>{message ? message : null}</div>
+      {message ? (
+        <div id="notices" className="mb-2">
+          <span className="text-center font-semibold">{message}</span>
+        </div>
+      ) : null}
     </div>
   );
 };
