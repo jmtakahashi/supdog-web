@@ -11,9 +11,7 @@ const RegisterUser = async (newUserData: NewUserData) => {
   let response = await supabase.auth.signUp({
     email: newUserData.email,
     password: newUserData.password,
-    options: {
-      emailRedirectTo: `${location.origin}/auth/callback`,
-    },
+    data: { username: newUserData.username },
   });
 
   if (response.data.user) {

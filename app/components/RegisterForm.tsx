@@ -38,13 +38,13 @@ const RegisterForm = () => {
   const handleRegisterUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const newUser = formValues;
-
     if (
-      newUser.username !== "" &&
-      newUser.email !== "" &&
-      newUser.password !== ""
+      formValues.username !== "" &&
+      formValues.email !== "" &&
+      formValues.password !== ""
     ) {
+      const newUser = formValues;
+
       setFormValues(() => ({
         username: "",
         email: "",
