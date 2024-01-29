@@ -33,7 +33,7 @@ export default function Header({ token }: HeaderProps) {
 
       setContext({ token: null, username: null });
 
-      router.push("/");
+      router.refresh();
     }
   };
 

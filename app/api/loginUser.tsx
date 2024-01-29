@@ -7,26 +7,22 @@ type UserData = {
 };
 
 const LoginUser = async (userData: UserData) => {
-  let response = await supabase.auth.signInWithPassword({
+  let { data, error } = await supabase.auth.signInWithPassword({
     email: userData.email,
     password: userData.password,
   });
 
-  if (response.data.user) {
-    let userId: string = response.data.user.id;
+  if (error) {
+    return { error };
+  }
 
-    let { data: users, error } = await supabase
-      .from("users")
-      .select("*")
-      .eq("id", userId);
+  // signin returns {data: {session, user} || error}
+  const token: string = data?.session?.access_token || "";
+  const username = data?.user?.user_metadata.username || "";
 
-    if (users) {
-      return { response, users };
-    } else {
-      return { error };
-    }
-  } else {
-    return { error: response.error };
+  if (data.user) {
+    // return success to page
+    return { data: { token, username } };
   }
 };
 

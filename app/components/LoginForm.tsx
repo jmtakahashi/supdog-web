@@ -41,14 +41,12 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
 
       const res = await LoginUser(user);
 
-      // res will be an object with 'error' or 'response + users'
-      if (res.error) {
+      // res will be an object with {error} or {data}
+      if (res?.error) {
         setMessage(res.error.message);
       } else {
-        const token: string = res?.response?.data?.session?.access_token || "";
-
-        const users: any[] = res?.users || [];
-        const username: string = users[0].username || "";
+        const token = res?.data.token;
+        const username = res?.data.username;
 
         localStorage.setItem("token", JSON.stringify(token));
         localStorage.setItem("username", JSON.stringify(username));
