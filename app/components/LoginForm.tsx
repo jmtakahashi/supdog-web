@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -8,12 +8,14 @@ import Image from "next/image";
 import LoginUser from "@/app/api/loginUser";
 import { useRouter } from "next/navigation";
 
-interface LoginProps {
-  setContext?: any;
-}
+// context
+import { AuthContext } from "../auth-provider";
 
-const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
+const LoginForm = () => {
   const router = useRouter();
+
+  // context provider
+  const [context, setContext] = useContext(AuthContext);
 
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
