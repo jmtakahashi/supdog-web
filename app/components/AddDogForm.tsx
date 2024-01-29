@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import AddDog from "@/app/api/addDog";
-import Header from "@/app/components/Header";
 
 // context
 import { AuthContext } from "@/app/auth-provider";
@@ -71,7 +70,6 @@ const AddDogForm = () => {
 
   return (
     <>
-      <Header token={token} />
       <div
         id="addDogForm-container"
         className=" flex items-center justify-center flex-col"

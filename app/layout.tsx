@@ -7,6 +7,8 @@ const fuzzyBubbles = Fuzzy_Bubbles({
   weight: ["400", "700"],
 });
 
+import Header from "./components/Header";
+
 // context
 import AuthProvider from "./auth-provider";
 
@@ -30,7 +32,10 @@ export default function RootLayout({
           id="container"
           className="min-h-screen max-w-lg flex flex-col m-auto bg-blue-300"
         >
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            <Header />
+            {children}
+          </AuthProvider>
         </div>
       </body>
     </html>

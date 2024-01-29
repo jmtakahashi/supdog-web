@@ -8,19 +8,14 @@ import Image from "next/image";
 import LogoutUser from "@/app/api/logoutUser";
 
 // context
-import { AuthContext } from "../auth-provider";
+import { AuthContext } from "@/app/auth-provider";
 import { useRouter } from "next/navigation";
 
-type HeaderProps = {
-  token?: string;
-};
-
-export default function Header({ token }: HeaderProps) {
+export default function Header() {
   const router = useRouter();
 
-  // context provider
   const [context, setContext] = useContext(AuthContext);
-  const { username } = context;
+  const { token, username } = context;
 
   const handleLogout = async (e: any) => {
     e.preventDefault();
@@ -38,29 +33,29 @@ export default function Header({ token }: HeaderProps) {
   };
 
   return (
-    <header className="flex justify-between items-center p-6">
-      <Link href="/">
-        <Image
-          priority
-          src="/supdog-logo.png"
-          alt="SupDog logo"
-          width={47}
-          height={50}
-        />
-      </Link>
-
+    <>
       {token ? (
-        <p className="text-white-500 font-semibold">Hello, {username}</p>
-      ) : null}
+        <header className="flex justify-between items-center p-6">
+          <Link href="/">
+            <Image
+              priority
+              src="/supdog-logo.png"
+              alt="SupDog logo"
+              width={47}
+              height={50}
+            />
+          </Link>
 
-      {token ? (
-        <button
-          className="bg-blue-500 hover:bg-blue-700 text-white text-xs py-1 px-2 rounded focus:outline-none focus:shadow-outline"
-          onClick={(e) => handleLogout(e)}
-        >
-          Logout
-        </button>
+          <p className="text-white-500 font-semibold">Hello, {username}</p>
+
+          <button
+            className="bg-blue-500 hover:bg-blue-700 text-white text-xs py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+            onClick={(e) => handleLogout(e)}
+          >
+            Logout
+          </button>
+        </header>
       ) : null}
-    </header>
+    </>
   );
 }
