@@ -1,8 +1,6 @@
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 
-import Image from "next/image";
-
 import LoginForm from "@/app/components/LoginForm";
 import DogsAndLogs from "@/app/components/DogsAndLogs";
 
