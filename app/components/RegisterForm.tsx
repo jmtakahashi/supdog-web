@@ -53,16 +53,14 @@ const RegisterForm = () => {
 
       const res = await RegisterUser(newUser);
 
-      // res will be an object with {error} or {response, data}
-      if (res.error) {
+      // res will be an object with {error} or {data}
+      if (res?.error) {
         setMessage(res.error.message);
       } else {
-        const token: string = res?.response?.data?.session?.access_token || "";
-        localStorage.setItem("token", JSON.stringify(token));
+        const token = res?.data.token;
+        const username = res?.data.username;
 
-        const users: any[] = res?.data || [];
-        const username: string = users[0].username || "";
-
+        // set localStorage
         localStorage.setItem("token", JSON.stringify(token));
         localStorage.setItem("username", JSON.stringify(username));
 

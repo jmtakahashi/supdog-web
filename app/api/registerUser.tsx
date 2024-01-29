@@ -8,28 +8,54 @@ type NewUserData = {
 };
 
 const RegisterUser = async (newUserData: NewUserData) => {
-  let response = await supabase.auth.signUp({
+  const username: string = newUserData.username;
+
+  // signup user
+  let { data, error } = await supabase.auth.signUp({
     email: newUserData.email,
     password: newUserData.password,
-    data: { username: newUserData.username },
   });
 
-  if (response.data.user) {
-    let userId: string = response.data.user.id;
-    let username: string = newUserData.username;
+  // handle signup error
+  if (error) {
+    return { error };
+  }
 
-    const { data, error } = await supabase
-      .from("users")
-      .insert([{ id: userId, username: username }])
-      .select();
+  // signup returns {data: {session, user} || error}
+  const token: string = data?.session?.access_token || "";
+  const id: string = data?.user?.id || "";
 
-    if (data) {
-      return { response, data };
-    } else {
+  // on signup success...
+  if (data) {
+    // update user with metadata
+    const { data, error } = await supabase.auth.updateUser({
+      data: { username },
+    });
+
+    // handle update error
+    if (error) {
       return { error };
     }
-  } else {
-    return { error: response.error };
+
+    // on update success...
+    if (data) {
+      // add username to public users table
+      const { data, error } = await supabase
+        .from("users")
+        .insert([{ id, username }])
+        .select();
+
+      // handle add username error
+      if (error) {
+        return { error };
+      }
+
+      // on add username success...
+      if (data) {
+        // return success to page
+        return { data: { token, username } };
+      }
+    }
   }
 };
 
