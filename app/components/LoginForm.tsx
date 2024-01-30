@@ -60,6 +60,7 @@ const LoginForm = () => {
 
           router.refresh();
         } else {
+          // if res.data comes back with user and session null, no login occured
           setMessage("Whoops, something went wrong!  Please try again!");
         }
       }
