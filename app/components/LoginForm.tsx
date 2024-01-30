@@ -5,11 +5,12 @@ import React, { useState, useContext } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import LoginUser from "@/app/api/loginUser";
 import { useRouter } from "next/navigation";
 
+import LoginUser from "@/app/api/loginUser";
+
 // context
-import { AuthContext } from "../auth-provider";
+import { AuthContext } from "@/app/auth-provider";
 
 const LoginForm = () => {
   const router = useRouter();
@@ -18,7 +19,7 @@ const LoginForm = () => {
   const [context, setContext] = useContext(AuthContext);
 
   const [formValues, setFormValues] = useState({ email: "", password: "" });
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<String>("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const name = e.target.name;
@@ -34,7 +35,7 @@ const LoginForm = () => {
     e.preventDefault();
 
     if (formValues.email !== "" && formValues.password !== "") {
-      const user = formValues;
+      const user = { ...formValues };
 
       setFormValues(() => ({
         email: "",
@@ -44,18 +45,23 @@ const LoginForm = () => {
       const res = await LoginUser(user);
 
       // res will be an object with {error} or {data}
-      if (res?.error) {
+      if (res.error) {
         setMessage(res.error.message);
       } else {
-        const token = res?.data.token;
-        const username = res?.data.username;
+        if (res.data.user && res.data.session) {
+          const token = res.data.session.access_token;
+          const username = res.data.user.user_metadata.username;
 
-        localStorage.setItem("token", JSON.stringify(token));
-        localStorage.setItem("username", JSON.stringify(username));
+          // set localStorage
+          localStorage.setItem("token", JSON.stringify(token));
+          localStorage.setItem("username", JSON.stringify(username));
 
-        setContext({ token, username });
+          setContext({ token, username });
 
-        router.refresh();
+          router.refresh();
+        } else {
+          setMessage("Whoops, something went wrong!  Please try again!");
+        }
       }
     } else {
       setMessage("Please fill in all fields!");
@@ -87,13 +93,12 @@ const LoginForm = () => {
             type="email"
             name="email"
             id="email"
-            autoComplete="true"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.email}
             onChange={(e) => handleChange(e)}
           />
         </div>
-        <div>
+        <div className="mb-4">
           <label
             htmlFor="password"
             className="block text-gray-700 text-sm font-bold mb-1"
@@ -104,28 +109,30 @@ const LoginForm = () => {
             type="password"
             name="password"
             id="password"
-            autoComplete="false"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.password}
             onChange={(e) => handleChange(e)}
           />
         </div>
-      </form>
-      <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-        onClick={(e) => handleLoginUser(e)}
-      >
-        Login
-      </button>
 
-      <div className="p-6">
-        <p className="text-center mb-2">
+        <div className="text-center">
+          <button
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            onClick={(e) => handleLoginUser(e)}
+          >
+            Login
+          </button>
+        </div>
+      </form>
+
+      <div className="p-6 text-center">
+        <p className="mb-2">
           Don&apos;t have account?{" "}
           <Link href="/register" className="text-white-500 font-semibold">
             Register here!
           </Link>
         </p>
-        <p className="text-center">
+        <p>
           Forgot password?{" "}
           <Link href="/forgotPassword" className="text-white-500 font-semibold">
             Click here!
@@ -134,8 +141,8 @@ const LoginForm = () => {
       </div>
 
       {message ? (
-        <div id="notices" className="mb-2">
-          <span className="text-center font-semibold">{message}</span>
+        <div id="notices">
+          <span className="font-semibold">{message}</span>
         </div>
       ) : null}
     </div>

@@ -60,31 +60,18 @@ const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
         if (res.error) {
           setMessage(res.error.message);
         } else {
-          // if password reset succeeds, set the context
+          // session is passed from page.tsx so we have access to our token & email
+          const token: string = session.access_token;
+          const username: string = session.user.user_metadata.username;
 
-          // session is passed from page.tsx
-          const token: string = session.access_token || "";
-          const email: string = session.user.email || "";
+          // set localStorage
+          localStorage.setItem("token", JSON.stringify(token));
+          localStorage.setItem("username", JSON.stringify(username));
 
-          const user = { password: newPassword, email };
-
-          const loginRes = await LoginUser(user);
-
-          // loginRes will be an object with {error} or { data: { token, username } }
-          if (loginRes?.error) {
-            setMessage(loginRes.error.message);
-          } else {
-            const token: string = loginRes?.data.token || "";
-            const username: string = loginRes?.data.username || "";
-
-            localStorage.setItem("token", JSON.stringify(token));
-            localStorage.setItem("username", JSON.stringify(username));
-
-            setContext({ token, username });
-          }
+          setContext({ token, username });
 
           setMessage(
-            "Password reset! You are being redirected to the home page..."
+            "Password reset! You will be redirected to the home page..."
           );
           setSuccess(true);
         }
@@ -103,21 +90,21 @@ const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
   return (
     <div
       id="passwordResetForm-container"
-      className="flex items-center justify-center flex-col"
+      className="self-center flex items-center justify-center flex-col"
     >
       <Image
         src="/supdog-logo.png"
+        alt="SupDog logo"
         width={200}
         height={211}
-        alt="SupDog logo"
         className="pt-4"
       />
       <form className="w-full p-4">
         <h1 className="text-2xl text-center p-4">Enter a New Password</h1>
         <div className="mb-2">
           <label
-            className="block text-gray-700 text-sm font-bold mb-1"
             htmlFor="password"
+            className="block text-gray-700 text-sm font-bold mb-1"
           >
             Password
           </label>
@@ -125,16 +112,15 @@ const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
             type="password"
             name="password"
             id="password"
-            autoComplete="false"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.password}
             onChange={(e) => handleChange(e)}
           />
         </div>
-        <div>
+        <div className="mb-4">
           <label
-            className="block text-gray-700 text-sm font-bold mb-1"
             htmlFor="confirmPassword"
+            className="block text-gray-700 text-sm font-bold mb-1"
           >
             Confirm Password
           </label>
@@ -142,32 +128,39 @@ const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
             type="password"
             name="confirmPassword"
             id="confirmPassword"
-            autoComplete="false"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.confirmPassword}
             onChange={(e) => handleChange(e)}
           />
         </div>
+
+        {success && message ? (
+          <div id="success" className="py-2 px-6 text-center">
+            <span className="font-bold">{message}</span>
+          </div>
+        ) : (
+          <div className="text-center">
+            <button
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+              onClick={(e) => handleResetPassword(e)}
+            >
+              Set Password
+            </button>
+          </div>
+        )}
       </form>
-      {success && message ? (
-        <div id="success" className="py-2 px-6 text-center">
-          <span className="font-bold">{message}</span>
-        </div>
-      ) : (
-        <button
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-          onClick={(e) => handleResetPassword(e)}
-        >
-          Set Password
-        </button>
-      )}
+
       <div className="p-6">
         <Link href="/" className="text-white-500 font-semibold">
           Back to Login
         </Link>
       </div>
 
-      {!success && message ? <div id="notices">{message}</div> : null}
+      {!success && message ? (
+        <div id="notices">
+          <span className="font-semibold">{message}</span>
+        </div>
+      ) : null}
     </div>
   );
 };

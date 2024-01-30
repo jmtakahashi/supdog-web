@@ -23,7 +23,7 @@ const RegisterForm = () => {
     email: "",
     password: "",
   });
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<String>("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const name = e.target.name;
@@ -43,7 +43,7 @@ const RegisterForm = () => {
       formValues.email !== "" &&
       formValues.password !== ""
     ) {
-      const newUser = formValues;
+      const newUser = { ...formValues };
 
       setFormValues(() => ({
         username: "",
@@ -54,9 +54,14 @@ const RegisterForm = () => {
       const res = await RegisterUser(newUser);
 
       // res will be an object with {error} or {data}
-      if (res?.error) {
+      if (res.error) {
         setMessage(res.error.message);
       } else {
+        console.log("res: ", res);
+        if (res.data && res.data) {
+          const token = res.data.session!.access_token;
+          const username = res.data.user.user_metadata.username;
+        }
         const token = res?.data.token;
         const username = res?.data.username;
 
@@ -76,7 +81,7 @@ const RegisterForm = () => {
   return (
     <div
       id="registerForm-container"
-      className="flex items-center justify-center flex-col"
+      className="self-center flex items-center justify-center flex-col"
     >
       <Image
         src="/supdog-logo.png"
@@ -88,7 +93,10 @@ const RegisterForm = () => {
       <form className="w-full p-4">
         <h1 className="text-2xl text-center p-4">Register</h1>
         <div className="mb-2">
-          <label className="block text-gray-700 text-sm font-bold mb-1">
+          <label
+            htmlFor="username"
+            className="block text-gray-700 text-sm font-bold mb-1"
+          >
             Username
           </label>
           <input
@@ -101,7 +109,10 @@ const RegisterForm = () => {
           />
         </div>
         <div className="mb-2">
-          <label className="block text-gray-700 text-sm font-bold mb-1">
+          <label
+            htmlFor="password"
+            className="block text-gray-700 text-sm font-bold mb-1"
+          >
             Email
           </label>
           <input
@@ -113,27 +124,32 @@ const RegisterForm = () => {
             onChange={(e) => handleChange(e)}
           />
         </div>
-        <div>
-          <label className="block text-gray-700 text-sm font-bold mb-1">
+        <div className="mb-4">
+          <label
+            htmlFor="password"
+            className="block text-gray-700 text-sm font-bold mb-1"
+          >
             Password
           </label>
           <input
             type="password"
             name="password"
             id="password"
-            autoComplete="false"
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             value={formValues.password}
             onChange={(e) => handleChange(e)}
           />
         </div>
+
+        <div className="text-center">
+          <button
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            onClick={(e) => handleRegisterUser(e)}
+          >
+            Register
+          </button>
+        </div>
       </form>
-      <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-        onClick={(e) => handleRegisterUser(e)}
-      >
-        Register
-      </button>
 
       <div className="p-6">
         <Link href="/" className="text-white-500 font-semibold">
@@ -141,7 +157,11 @@ const RegisterForm = () => {
         </Link>
       </div>
 
-      <div>{message ? message : null}</div>
+      {message ? (
+        <div id="notices">
+          <span className="font-semibold">{message}</span>
+        </div>
+      ) : null}
     </div>
   );
 };
