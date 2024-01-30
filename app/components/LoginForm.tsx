@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -8,12 +8,14 @@ import Image from "next/image";
 import LoginUser from "@/app/api/loginUser";
 import { useRouter } from "next/navigation";
 
-interface LoginProps {
-  setContext?: any;
-}
+// context
+import { AuthContext } from "../auth-provider";
 
-const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
+const LoginForm = () => {
   const router = useRouter();
+
+  // context provider
+  const [context, setContext] = useContext(AuthContext);
 
   const [formValues, setFormValues] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
@@ -31,9 +33,9 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
   const handleLoginUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const user = formValues;
+    if (formValues.email !== "" && formValues.password !== "") {
+      const user = formValues;
 
-    if (user.email !== "" && user.email !== "") {
       setFormValues(() => ({
         email: "",
         password: "",
@@ -72,7 +74,7 @@ const LoginForm: React.FC<LoginProps> = ({ setContext }) => {
         height={211}
         className="pt-4"
       />
-      <form className="w-full p-4" action="/auth/login" method="post">
+      <form className="w-full p-4">
         <h1 className="text-2xl text-center p-4">Login</h1>
         <div className="mb-2">
           <label
