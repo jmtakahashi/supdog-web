@@ -33,9 +33,9 @@ const LoginForm = () => {
   const handleLoginUser = async (e: any): Promise<void> => {
     e.preventDefault();
 
-    const user = formValues;
+    if (formValues.email !== "" && formValues.password !== "") {
+      const user = formValues;
 
-    if (user.email !== "" && user.email !== "") {
       setFormValues(() => ({
         email: "",
         password: "",
@@ -74,7 +74,7 @@ const LoginForm = () => {
         height={211}
         className="pt-4"
       />
-      <form className="w-full p-4" action="/auth/login" method="post">
+      <form className="w-full p-4">
         <h1 className="text-2xl text-center p-4">Login</h1>
         <div className="mb-2">
           <label

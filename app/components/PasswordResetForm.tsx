@@ -70,12 +70,12 @@ const PasswordResetForm: React.FC<PasswordResetProps> = ({ session }) => {
 
           const loginRes = await LoginUser(user);
 
-          // loginRes will be an object with 'error' or 'response + users'
-          if (loginRes.error) {
+          // loginRes will be an object with {error} or { data: { token, username } }
+          if (loginRes?.error) {
             setMessage(loginRes.error.message);
           } else {
-            const users: any[] = loginRes?.users || [];
-            const username: string = users[0].username || "";
+            const token: string = loginRes?.data.token || "";
+            const username: string = loginRes?.data.username || "";
 
             localStorage.setItem("token", JSON.stringify(token));
             localStorage.setItem("username", JSON.stringify(username));

@@ -12,8 +12,8 @@ export default async function Home() {
   });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  return <main>{user ? <DogsAndLogs /> : <LoginForm />}</main>;
+  return <main>{session ? <DogsAndLogs /> : <LoginForm />}</main>;
 }
