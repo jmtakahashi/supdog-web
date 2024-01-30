@@ -48,21 +48,16 @@ const LoginForm = () => {
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        if (res.data.user && res.data.session) {
-          const token = res.data.session.access_token;
-          const username = res.data.user.user_metadata.username;
+        const token = res.data.session.access_token;
+        const username = res.data.user.user_metadata.username;
 
-          // set localStorage
-          localStorage.setItem("token", JSON.stringify(token));
-          localStorage.setItem("username", JSON.stringify(username));
+        // set localStorage
+        localStorage.setItem("token", JSON.stringify(token));
+        localStorage.setItem("username", JSON.stringify(username));
 
-          setContext({ token, username });
+        setContext({ token, username });
 
-          router.refresh();
-        } else {
-          // if res.data comes back with user and session null, no login occured
-          setMessage("Whoops, something went wrong!  Please try again!");
-        }
+        router.refresh();
       }
     } else {
       setMessage("Please fill in all fields!");

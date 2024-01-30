@@ -12,11 +12,21 @@ const LoginUser = async (userData: UserData) => {
     password: userData.password,
   });
 
+  // returned data will contain user, session, weakPassword, all of which could be null
+
   if (error) {
     return { error };
+  } else {
+    if (!data.user && !data.session) {
+      return {
+        error: {
+          message: "There was an error signing you in!  Please try again!",
+        },
+      };
+    } else {
+      return { data };
+    }
   }
-
-  return { data };
 };
 
 export default LoginUser;
