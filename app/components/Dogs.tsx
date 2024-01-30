@@ -4,10 +4,15 @@
 import React, { useState, useEffect, ChangeEvent } from "react";
 import Link from "next/link";
 
-import GetDogs, { Dog } from "@/app/api/getDogs";
+import GetDogs from "@/app/api/getDogs";
 import DeleteDog from "@/app/api/deleteDog";
 
 import { Dispatch, SetStateAction } from "react";
+
+type Dog = {
+  id: string;
+  name: string;
+};
 
 // Define the DogsProps interface
 interface DogsProps {

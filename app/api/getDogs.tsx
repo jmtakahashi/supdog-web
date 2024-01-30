@@ -1,26 +1,11 @@
-import { PostgrestError, PostgrestResponse } from "@supabase/supabase-js";
+import { PostgrestError } from "@supabase/supabase-js";
 
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
-// Assuming your Dog data has an 'id' property
-export type Dog = {
-  id: string;
-  // Add other properties based on your actual data structure
-  name: string;
-  breed?: string;
-  age?: string;
-};
+const GetDogs = async () => {
+  const supabase = createClientComponentClient();
 
-type DogsResponse = {
-  data?: Dog[];
-  error?: PostgrestError;
-};
-
-const GetDogs = async (): Promise<DogsResponse> => {
-  const { data, error }: PostgrestResponse<Dog> = await supabase
-    .from("dogs")
-    .select("*");
+  const { data, error } = await supabase.from("dogs").select("*");
 
   if (error) {
     // Create a more accurate error object

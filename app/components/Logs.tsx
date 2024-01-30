@@ -3,9 +3,15 @@
 import React, { useState, useEffect } from "react";
 
 import AddPoop from "@/app/api/addPoop";
-import GetPoops, { Poop } from "@/app/api/getPoops";
+import GetPoops from "@/app/api/getPoops";
 
 import PoopButton from "@/app/components/PoopButton";
+
+export type Poop = {
+  id: string;
+  timestamp: string;
+  dog_id: string;
+};
 
 interface LogsProps {
   dogId: string;
@@ -25,9 +31,10 @@ const Logs: React.FC<LogsProps> = ({ dogId }) => {
   const handleAddPoop = async () => {
     const timestamp = new Date().toLocaleString();
 
+    const newPoop = { dog_id: dogId, timestamp };
     // log our poop before displaying the new poop to the user
     // res.data will be our new log with the id attached
-    const res = await AddPoop(dogId, timestamp);
+    const res = await AddPoop(newPoop);
 
     if (res.error) {
       setMessage(
