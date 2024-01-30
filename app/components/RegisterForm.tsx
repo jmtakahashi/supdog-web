@@ -57,13 +57,8 @@ const RegisterForm = () => {
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        console.log("res: ", res);
-        if (res.data && res.data) {
-          const token = res.data.session!.access_token;
-          const username = res.data.user.user_metadata.username;
-        }
-        const token = res?.data.token;
-        const username = res?.data.username;
+        const token = res.token;
+        const username = res.data.user.user_metadata.username;
 
         // set localStorage
         localStorage.setItem("token", JSON.stringify(token));
