@@ -45,18 +45,20 @@ const RegisterForm = () => {
     ) {
       const newUser = { ...formValues };
 
-      setFormValues(() => ({
-        username: "",
-        email: "",
-        password: "",
-      }));
-
       const res = await RegisterUser(newUser);
+
+      console.log(res);
 
       // res will be an object with {error} or {data}
       if (res.error) {
         setMessage(res.error.message);
       } else {
+        setFormValues(() => ({
+          username: "",
+          email: "",
+          password: "",
+        }));
+
         const token = res.token;
         const username = res.data.user.user_metadata.username;
 
