@@ -1,11 +1,16 @@
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
-const AddPoop = async (dogId: string, timestamp: string) => {
-  // add poop
+type NewPoopData = {
+  dog_id: string;
+  timestamp: string;
+};
+
+const AddPoop = async (poopData: NewPoopData) => {
+  const supabase = createClientComponentClient();
+
   const { data, error } = await supabase
     .from("poops")
-    .insert([{ dog_id: dogId, timestamp }])
+    .insert([poopData])
     .select();
 
   if (error) {

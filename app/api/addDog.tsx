@@ -1,15 +1,16 @@
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
-type DogData = {
+type NewDogData = {
   name: string;
   breed?: string;
   birthday?: string;
 };
 
-const AddDog = async (dogData: DogData) => {
+const AddDog = async (dogData: NewDogData) => {
+  const supabase = createClientComponentClient();
+
   // format dogData
-  const newDogData: DogData = { name: dogData.name };
+  const newDogData: NewDogData = { name: dogData.name };
   if (dogData.breed) newDogData.breed = dogData.breed;
   if (dogData.birthday) newDogData.birthday = dogData.birthday;
 

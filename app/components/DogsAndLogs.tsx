@@ -4,7 +4,11 @@ import { useState, useEffect, useContext } from "react";
 
 import Logs from "@/app/components/Logs";
 import Dogs from "@/app/components/Dogs";
-import { Dog } from "@/app/api/getDogs";
+
+type Dog = {
+  id: string;
+  name: string;
+};
 
 // context
 import { AuthContext } from "../auth-provider";
