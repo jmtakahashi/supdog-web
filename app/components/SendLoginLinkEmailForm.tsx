@@ -28,7 +28,7 @@ const SendLoginLinkEmailForm = () => {
     e.preventDefault();
 
     if (formValues.email !== "") {
-      const emailAddress = formValues.email;
+      const emailAddress: string = formValues.email;
 
       setFormValues(() => ({
         email: "",
@@ -40,8 +40,8 @@ const SendLoginLinkEmailForm = () => {
       if (res.error) {
         setMessage(res.error.message);
       } else {
-        setSuccess(true);
         setMessage("One time login link sent! Please check your email.");
+        setSuccess(true);
       }
     } else {
       setMessage("Please enter your email address!");
@@ -51,13 +51,13 @@ const SendLoginLinkEmailForm = () => {
   return (
     <div
       id="sendLoginLinkEmailForm-container"
-      className="flex items-center justify-center flex-col"
+      className="self-center flex items-center justify-center flex-col"
     >
       <Image
         src="/supdog-logo.png"
+        alt="SupDog logo"
         width={200}
         height={211}
-        alt="SupDog logo"
         className="pt-4"
       />
       <form className="w-full p-4">
@@ -65,7 +65,7 @@ const SendLoginLinkEmailForm = () => {
         <p className="text-center p-4 pt-0">
           Enter your email address to receive a login link.
         </p>
-        <div>
+        <div className="mb-4">
           <input
             type="email"
             name="email"
@@ -76,19 +76,23 @@ const SendLoginLinkEmailForm = () => {
             placeholder="Email address"
           />
         </div>
+
+        {success && message ? (
+          <div id="success" className="py-2 px-6 text-center">
+            <span className="font-bold">{message}</span>
+          </div>
+        ) : (
+          <div className="text-center">
+            <button
+              type="submit"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+              onClick={(e) => handleSubmitEmail(e)}
+            >
+              Send Login Link
+            </button>
+          </div>
+        )}
       </form>
-      {success && message ? (
-        <div id="success" className="py-2 px-6 text-center">
-          <span className="font-bold">{message}</span>
-        </div>
-      ) : (
-        <button
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-          onClick={(e) => handleSubmitEmail(e)}
-        >
-          Send Login Link
-        </button>
-      )}
 
       <div className="p-6">
         <Link href="/" className="text-white-500 font-semibold">
@@ -96,7 +100,11 @@ const SendLoginLinkEmailForm = () => {
         </Link>
       </div>
 
-      {!success && message ? <div id="notices">{message}</div> : null}
+      {!success && message ? (
+        <div id="notices">
+          <span className="font-semibold">{message}</span>
+        </div>
+      ) : null}
     </div>
   );
 };

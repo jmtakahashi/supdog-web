@@ -1,5 +1,4 @@
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-const supabase = createClientComponentClient();
 
 type NewUserData = {
   username: string;
@@ -10,50 +9,73 @@ type NewUserData = {
 const RegisterUser = async (newUserData: NewUserData) => {
   const username: string = newUserData.username;
 
+  const supabase = createClientComponentClient();
   // signup user
   let { data, error } = await supabase.auth.signUp({
     email: newUserData.email,
     password: newUserData.password,
   });
 
+  // data will contain user and session that will contain info or be null
+  const signupData = { ...data };
+
   // handle signup error
   if (error) {
     return { error };
-  }
+  } else {
+    // if data comes back, it could still be null
+    if (!signupData.user || !signupData.session) {
+      return { error: { message: "An error occured while signing you up!" } };
+    } else {
+      const id: string = signupData.user.id;
+      const token: string = signupData.session.access_token;
 
-  // signup returns {data: {session, user} || error}
-  const token: string = data?.session?.access_token || "";
-  const id: string = data?.user?.id || "";
-
-  // on signup success...
-  if (data) {
-    // update user with metadata
-    const { data, error } = await supabase.auth.updateUser({
-      data: { username },
-    });
-
-    // handle update error
-    if (error) {
-      return { error };
-    }
-
-    // on update success...
-    if (data) {
       // add username to public users table
       const { data, error } = await supabase
         .from("users")
         .insert([{ id, username }])
         .select();
 
+      // data will be an array of users (possible empty) or null
+      const addToUsernameTableReturnData = { ...data };
+
       // handle add username error
       if (error) {
         return { error };
-      }
+      } else {
+        // if data comes back, the array could still be empty
+        if (
+          !addToUsernameTableReturnData ||
+          addToUsernameTableReturnData.length === 0
+        ) {
+          return {
+            error: { message: "An error occured while adding your username!" },
+          };
+        } else {
+          // update user with metadata
+          const { data, error } = await supabase.auth.updateUser({
+            data: { username },
+          });
 
-      // on add username success...
-      if (data) {
-        // return success to page
-        return { data: { token, username } };
+          // data.user will contain id, email, user_metadata or be null
+          const updateUserReturnData = { ...data };
+
+          // handle update error
+          if (error) {
+            return { error };
+          } else {
+            if (!updateUserReturnData) {
+              return {
+                error: {
+                  message: "An error occured while updating your username!",
+                },
+              };
+            } else {
+              // on final success, add our token to the returned object
+              return { data, token };
+            }
+          }
+        }
       }
     }
   }
