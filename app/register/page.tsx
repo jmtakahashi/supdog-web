@@ -1,27 +1,27 @@
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+import RegisterForm from "@/app/components/RegisterForm";
 
 export const metadata = {
   title: "Register",
 };
 
-import RegisterForm from "@/app/components/RegisterForm";
-import { redirect } from "next/navigation";
-
 export default async function Register() {
   const cookieStore = cookies();
-
-  const supabase = createServerComponentClient({
-    cookies: () => cookieStore,
-  });
+  const supabase = createServerComponentClient({ cookies: () => cookieStore });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  if (user) {
-    redirect("/");
-  }
+  if (session) redirect("/");
 
-  return <main>{!user && <RegisterForm />}</main>;
+  return (
+    <main>
+      <RegisterForm />
+    </main>
+  );
 }
