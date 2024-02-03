@@ -1,29 +1,21 @@
 "use client";
 
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
 
-import { useRouter } from "next/navigation";
-
 import RegisterUser from "@/app/api/registerUser";
 
-// context
-import { AuthContext } from "@/app/auth-provider";
-
 const RegisterForm = () => {
-  const router = useRouter();
-
-  // context provider
-  const [context, setContext] = useContext(AuthContext);
-
   const [formValues, setFormValues] = useState({
-    username: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
   const [message, setMessage] = useState<String>("");
+
+  const [success, setSuccess] = useState<Boolean>(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const name = e.target.name;
@@ -39,34 +31,30 @@ const RegisterForm = () => {
     e.preventDefault();
 
     if (
-      formValues.username !== "" &&
       formValues.email !== "" &&
-      formValues.password !== ""
+      formValues.password !== "" &&
+      formValues.confirmPassword !== ""
     ) {
-      const newUser = { ...formValues };
+      if (formValues.password === formValues.confirmPassword) {
+        const newUser = { ...formValues };
 
-      setFormValues(() => ({
-        username: "",
-        email: "",
-        password: "",
-      }));
+        setFormValues(() => ({
+          email: "",
+          password: "",
+          confirmPassword: "",
+        }));
 
-      const res = await RegisterUser(newUser);
+        const res = await RegisterUser(newUser);
 
-      // res will be an object with {error} or {data}
-      if (res.error) {
-        setMessage(res.error.message);
+        // res will be an object with {error} or {data}
+        if (res.error) {
+          setMessage(res.error.message);
+        } else {
+          setMessage("Please check your email to verify your signup!");
+          setSuccess(true);
+        }
       } else {
-        const token = res.token;
-        const username = res.data.user.user_metadata.username;
-
-        // set localStorage
-        localStorage.setItem("token", JSON.stringify(token));
-        localStorage.setItem("username", JSON.stringify(username));
-
-        setContext({ token, username });
-
-        router.refresh();
+        setMessage("Passwords do not match!");
       }
     } else {
       setMessage("Please fill in all fields!");
@@ -89,23 +77,7 @@ const RegisterForm = () => {
         <h1 className="text-2xl text-center p-4">Register</h1>
         <div className="mb-2">
           <label
-            htmlFor="username"
-            className="block text-gray-700 text-sm font-bold mb-1"
-          >
-            Username
-          </label>
-          <input
-            type="username"
-            name="username"
-            id="username"
-            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-            value={formValues.username}
-            onChange={(e) => handleChange(e)}
-          />
-        </div>
-        <div className="mb-2">
-          <label
-            htmlFor="password"
+            htmlFor="email"
             className="block text-gray-700 text-sm font-bold mb-1"
           >
             Email
@@ -119,7 +91,7 @@ const RegisterForm = () => {
             onChange={(e) => handleChange(e)}
           />
         </div>
-        <div className="mb-4">
+        <div className="mb-2">
           <label
             htmlFor="password"
             className="block text-gray-700 text-sm font-bold mb-1"
@@ -135,16 +107,38 @@ const RegisterForm = () => {
             onChange={(e) => handleChange(e)}
           />
         </div>
-
-        <div className="text-center">
-          <button
-            type="submit"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-            onClick={(e) => handleRegisterUser(e)}
+        <div className="mb-4">
+          <label
+            htmlFor="confirmPassword"
+            className="block text-gray-700 text-sm font-bold mb-1"
           >
-            Register
-          </button>
+            Confirm Password
+          </label>
+          <input
+            type="password"
+            name="confirmPassword"
+            id="confirmPassword"
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            value={formValues.confirmPassword}
+            onChange={(e) => handleChange(e)}
+          />
         </div>
+
+        {success && message ? (
+          <div id="success" className="py-2 px-6 text-center">
+            <span className="font-bold">{message}</span>
+          </div>
+        ) : (
+          <div className="text-center">
+            <button
+              type="submit"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+              onClick={(e) => handleRegisterUser(e)}
+            >
+              Register
+            </button>
+          </div>
+        )}
       </form>
 
       <div className="p-6">
@@ -153,7 +147,7 @@ const RegisterForm = () => {
         </Link>
       </div>
 
-      {message ? (
+      {!success && message ? (
         <div id="notices">
           <span className="font-semibold">{message}</span>
         </div>

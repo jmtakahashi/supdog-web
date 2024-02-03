@@ -17,7 +17,7 @@ const SendLoginLinkEmail = async (emailAddress: string) => {
 
   let { data, error } = await supabase.auth.resetPasswordForEmail(
     emailAddress,
-    { redirectTo: getURL() + "auth/callback" }
+    { redirectTo: getURL() + "auth/resetPassword" }
   );
 
   if (error) {

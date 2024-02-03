@@ -8,7 +8,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import UpdateUser from "@/app/api/upateUser";
-import LoginUser from "@/app/api/loginUser";
 
 // context
 import { AuthContext } from "@/app/auth-provider";
