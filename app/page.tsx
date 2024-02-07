@@ -2,6 +2,7 @@ import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 
 import { cookies } from "next/headers";
 
+import SetUsernameForm from "@/app/components/SetUsernameForm";
 import LoginForm from "@/app/components/LoginForm";
 import DogsAndLogs from "@/app/components/DogsAndLogs";
 
@@ -13,5 +14,23 @@ export default async function Home() {
     data: { session },
   } = await supabase.auth.getSession();
 
-  return <main>{session ? <DogsAndLogs /> : <LoginForm />}</main>;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  return (
+    <main>
+      {session ? (
+        <>
+          {user?.user_metadata ? (
+            <DogsAndLogs />
+          ) : (
+            <SetUsernameForm session={session} />
+          )}
+        </>
+      ) : (
+        <LoginForm />
+      )}
+    </main>
+  );
 }
