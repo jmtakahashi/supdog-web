@@ -16,21 +16,54 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
-## Learn More
+## API Routes (`app/api/`)
 
-To learn more about Next.js, take a look at the following resources:
+Communication to Supabase is done via the code in the `app/api` directory
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+API routes in the `app/api` directory abstract Supabase code and response logic away from the form component where they are called.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+All api routes are called in client form components so the Supabase `createClientComponentClient()` function is invoked in each file to create a Supabase client.
 
-## Deploy on Vercel
+In Supabase we activate RLS so only authenticated users can fetch data. In addition, RLS policies are in place so users may only fetch/manipulate data that belongs to them.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+#### `addDog.tsx`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- add a dog to the database
+
+#### `deleteDog.tsx`
+
+- delete a dog from the database
+
+#### `getDogs.tsx`
+
+- get all dogs from the database
+
+#### `addPoop.tsx`
+
+- add a poop to the database
+
+#### `getPoops.tsx`
+
+- get all poops for the selected dog from the database
+
+#### `registerUser.tsx`
+
+- add a new user to the database
+
+#### `updateUser.tsx`
+
+- update a user
+
+#### `loginUser.tsx`
+
+- log a user in
+
+#### `logoutUser.tsx`
+
+- log a user out
+
+#### `sendLoginLinkEmail.tsx`
+
+sends a one time login link to a user provided email
