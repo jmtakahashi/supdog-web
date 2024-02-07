@@ -38,18 +38,18 @@ const RegisterForm = () => {
       if (formValues.password === formValues.confirmPassword) {
         const newUser = { ...formValues };
 
-        setFormValues(() => ({
-          email: "",
-          password: "",
-          confirmPassword: "",
-        }));
-
         const res = await RegisterUser(newUser);
 
         // res will be an object with {error} or {data}
         if (res.error) {
           setMessage(res.error.message);
         } else {
+          setFormValues(() => ({
+            email: '',
+            password: '',
+            confirmPassword: '',
+          }));
+          
           setMessage("Please check your email to verify your signup!");
           setSuccess(true);
         }
