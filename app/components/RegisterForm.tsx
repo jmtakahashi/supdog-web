@@ -45,9 +45,9 @@ const RegisterForm = () => {
           setMessage(res.error.message);
         } else {
           setFormValues(() => ({
-            username: "",
-            email: "",
-            password: "",
+            email: '',
+            password: '',
+            confirmPassword: '',
           }));
           
           setMessage("Please check your email to verify your signup!");
