@@ -21,7 +21,7 @@ export default function Header() {
           <Link href="/">
             <Image
               priority
-              src="/supdog-logo.png"
+              src="/supdog.gif"
               alt="SupDog logo"
               width={47}
               height={50}

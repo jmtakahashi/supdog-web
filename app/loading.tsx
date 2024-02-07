@@ -5,7 +5,7 @@ export default function Loading() {
     <main className="min-h-screen flex flex-col justify-center items-center">
       <Image
         priority
-        src="/supdog-logo.png"
+        src="/supdog.gif"
         alt="SupDog logo"
         width={200}
         height={211}
