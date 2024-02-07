@@ -17,15 +17,15 @@ export default function AuthProvider({
 
   // get our initial vals from localStorage using useEffect. this only applies on app load!
   useEffect(() => {
-    let token: string | null = localStorage.getItem("token");
-    let username: string | null = localStorage.getItem("username");
+    let token: string | null = localStorage.getItem('token') || null;
+    let username: string | null = localStorage.getItem('username') || null;
 
     if (token) {
       const parsedToken: string = JSON.parse(token);
       setContext((prevContext) => ({ ...prevContext, token: parsedToken }));
     }
 
-    if (username) {
+    if (username && username !== 'undefined') {
       const parsedUsername: string = JSON.parse(username);
       setContext((prevContext) => ({
         ...prevContext,
