@@ -79,6 +79,7 @@ const RegisterForm = () => {
       className="self-center flex items-center justify-center flex-col"
     >
       <Image
+        priority
         src="/supdog.gif"
         alt="SupDog logo"
         width={200}
