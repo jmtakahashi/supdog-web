@@ -70,7 +70,7 @@ const LoginForm = () => {
       className="self-center flex items-center justify-center flex-col"
     >
       <Image
-        src="/supdog-logo.png"
+        src="/supdog.gif"
         alt="SupDog logo"
         width={200}
         height={211}
